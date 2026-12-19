@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https:; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../style.css"><title>InkTag manual</title></head><body><nav><a target="_blank" rel="noopener noreferrer" href="../../InkTag-WebUI.html">InkTag WebUI</a></nav><main><h1 id="首次安装与完整烧录">首次安装与完整烧录</h1>
+<p>原厂价签首次安装 InkTag 使用有线烧录。已安装兼容 InkTag 固件的设备，日常升级见 <a target="_blank" rel="noopener noreferrer" href="ota.html">OTA</a>。先核对<a target="_blank" rel="noopener noreferrer" href="supported-devices.html">主控、主板丝印和屏幕</a>。</p>
+<h2 id="用-bat-烧录">用 BAT 烧录</h2>
+<ol>
+<li>打开 <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/tree/main/release/firmware">release/firmware</a> 中对应的目标目录，保留工具、<code>full/</code> 和配置的相对路径。首次安装使用 Full。</li>
+<li>按下方准备好烧录器和软件。Windows 用户双击 <code>tools/flash-zh.bat</code> 使用中文向导，<code>tools/flash.bat</code> 使用英文。命令行用户在目标目录复制安装说明里的对应版型命令。</li>
+<li>向导找到唯一合用的 Full 会自动采用，多份时列出选项，找不到时打开文件选择框。选择主板和屏幕配置，核对烧录范围后再确认。</li>
+<li>确认后默认持续检测，直接烧录的 <code>flash-bin.bat</code>、<code>flash-hex.bat</code> 也默认轮询。按窗口提示取消。轮询只用于初始探测。写入或回读失败后，先保留提示并核对目标状态。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>中文向导</th>
+<th>安装说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR5331</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr5331_zkel/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr5331_zkel/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>GR5513／GR5515 标准版</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr551x_zkel/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr551x_zkel/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>GR5513 Internal</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr551x_zkel_internal/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/gr551x_zkel_internal/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>OM6626 ZKEL</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/om6626_zkel/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/om6626_zkel/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>TLSR8359 HSEL</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/tlsr8359_hsel/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/tlsr8359_hsel/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>nRF52811 AESL</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/nrf52811_aesl/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/nrf52811_aesl/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>nRF52832 PriceETag</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/nrf52832_priceetag/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/nrf52832_priceetag/README.md">版型与一行命令</a></td>
+</tr>
+<tr>
+<td>DA14585 AESL</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/da14585_aesl/tools/flash-zh.bat">flash-zh.bat</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/da14585_aesl/README.md">版型与一行命令</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="烧录前准备">烧录前准备</h2>
+<p>GR、OM、nRF52811 和 nRF52832 的推荐 BAT 使用 Windows 自带的 <strong>PowerShell 5.1／.NET</strong>，无需安装 Python。使用 J-Link 的平台统一安装 <strong>SEGGER J-Link Software and Documentation Pack 7.88j（Windows x64）</strong> 及 USB 驱动。7.88j 是软件版本。 <a target="_blank" rel="noopener noreferrer" href="https://www.segger.com/downloads/jlink/">SEGGER 下载页</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主控</th>
+<th>接口</th>
+<th>还需准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR5331、GR5513／GR5515</td>
+<td>J-Link／SWD</td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.goodix.com/en/software_tool/gprogrammer_ble">Goodix GProgrammer console 2.0.3.0</a>，保留随附的 loader、DLL 和配置</td>
+</tr>
+<tr>
+<td>OM6626</td>
+<td>J-Link／SWD</td>
+<td>已随仓库提供 OM 设备支持文件</td>
+</tr>
+<tr>
+<td>nRF52811、nRF52832</td>
+<td>J-Link／SWD</td>
+<td>上述 J-Link 软件和驱动即可</td>
+</tr>
+<tr>
+<td>TLSR8359</td>
+<td>CH340／SWS</td>
+<td>Python 3.11+ 和 CH340 驱动，首次运行 <code>setup.bat</code> 安装串口工具依赖</td>
+</tr>
+<tr>
+<td>DA14585</td>
+<td>J-Link／SWD</td>
+<td>Python 3.12+，让 <code>python</code> 命令可用。烧录工具自动校验随包的 SRAM helper</td>
+</tr>
+</tbody>
+</table></div>
+<p>TLSR 在 <code>release/firmware/tlsr8359_hsel/</code> 中执行以下命令，或双击 <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/blob/main/release/firmware/tlsr8359_hsel/tools/setup.bat">setup.bat</a>。命令行带参数调用会返回退出码：</p>
+<pre><code class="language-powershell">.\tools\setup.bat -Python python
+</code></pre>
+<h2 id="选择烧录器">选择烧录器</h2>
+<p><img alt="上侧蓝色 J-Link OB 小板，下侧 CH340 串口小板及外接电阻" src="../assets/flashing/programmers.webp" /></p>
+<ul>
+<li><strong>上侧 J-Link OB</strong> 用于 ARM 主控的 SWD 烧录。按主板说明接 SWDIO、SWCLK、GND 及所需电源或复位线。</li>
+<li><strong>下侧 CH340 + 1–2 kΩ 电阻</strong> 用串口模拟 Telink SWS。速度和稳定性取决于接线和 USB 时序。按<a target="_blank" rel="noopener noreferrer" href="https://github.com/atc1441/ATC_TLSR_Paper/blob/main/USB_UART_Flashing_connection.jpg">接线图</a>连接，使用与主板匹配的信号电平。</li>
+</ul>
+<p>两种小板的参考购入价均不到人民币 10 元，不含配件。系统未识别 CH340 串口时，安装沁恒的 <a target="_blank" rel="noopener noreferrer" href="https://www.wch.cn/downloads/CH341SER_EXE.html">Windows 驱动</a>或 <a target="_blank" rel="noopener noreferrer" href="https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html">macOS 驱动</a>。Telink 的 CH340／SWS 方案可在 macOS 使用，参考 <a target="_blank" rel="noopener noreferrer" href="https://github.com/pvvx/TlsrComSwireWriter">macOS 串口工具说明</a>。nRF 的 DAPLink／SWD 曾在 macOS 验证可行，当前 BAT 流程使用 Windows。</p>
+<h2 id="使用预转换的-binhex">使用预转换的 BIN／HEX</h2>
+<p>GR、TLSR 和 nRF52832 的 <code>flash-images/</code> 存放可直接用于烧录工具的镜像及地址表。请选择匹配主板和屏幕的文件。BIN 需要对应的写入地址及地址空间，Intel HEX 自带地址记录。</p>
+<ul>
+<li>GR 和 TLSR 提供 <code>flash-bin.bat</code>。GR 使用配套初始化物料，TLSR 使用对应 BIN 及同名 JSON。用 BDT 烧 TLSR 时按该板型地址表操作。</li>
+<li>nRF52832 提供 <code>flash-hex.bat</code>。</li>
+</ul>
+<p>完整烧录及初始化可能清理设置和数据。先按板型说明备份，烧录完成后核对回读结果。</p>
+<h2 id="为什么这三个平台推荐用-flashbat">为什么这三个平台推荐用 flash.bat</h2>
+<p>以下三款主控请从 <code>tools/flash.bat</code> 或 <code>tools/flash-zh.bat</code> 进入，选择对应主板配置。</p>
+<ul>
+<li><strong>OM6626</strong> 使用 Full ZIP。BAT 会保留原厂启动区，再按所选主板配置安装 App 和 Recovery。单独的 App／Recovery 分段无法完成这套安装。</li>
+<li><strong>nRF52811</strong> 使用 Full ZIP。内部 Flash、外置设置和 GUI 资源需要分别写入，App 与 GUI 必须配对。BAT 会处理这三部分。需要分开烧录时，可用 <code>generate-hex.bat</code> 生成三份配套 HEX。</li>
+<li><strong>DA14585</strong> 运行 <code>flash-zh.bat</code>，从 <code>full/</code> 读取 Full BIN。工具在写入前备份前 256 KiB，跳过原厂区域 <code>0x39000–0x3AFFF</code>，完整回读比对后才启动设备。需要 Windows、Python 3.12+ 和 SEGGER J-Link 7.88j，SRAM helper 随包提供。<code>ota/</code> 中的 IMG 用于无线更新，无需 SRAM helper。</li>
+</ul>
+<h2 id="使用图形界面烧录工具">使用图形界面烧录工具</h2>
+<p>各平台的图形界面烧录教程待补充。欢迎分享你实测过的操作步骤，并注明烧录软件和版本、主板丝印、使用的文件及写入地址。 <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/issues">提交 Issue</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/pulls">提交教程 PR</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="../build-firmware.html">构建固件</a> · <a target="_blank" rel="noopener noreferrer" href="supported-devices.html">已适配设备</a> · <a target="_blank" rel="noopener noreferrer" href="ota.html">OTA 与 Recovery</a></p></main></body></html>
