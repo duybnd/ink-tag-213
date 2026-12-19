@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; https:; object-src &#x27;none&#x27;; frame-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>InkTag manual</title></head><body><nav><a target="_blank" rel="noopener noreferrer" href="../InkTag-WebUI.html">InkTag WebUI</a></nav><main><h1 id="inktag">InkTag</h1>
+<p><a target="_blank" rel="noopener noreferrer" href="README.html">中文</a> | English</p>
+<p>InkTag is a cross-platform Bluetooth project for e-paper shelf labels, turning unused tags into desktop calendars, clocks, photo frames and information displays. InkTag provides custom firmware for Bluetooth controllers from Goodix, OnMicro, Telink, Nordic and Dialog. Using Web Bluetooth, you can change pictures, design pages and manage devices directly in a browser, or use the CLI for batch operations, weather stations and scheduled delivery.</p>
+<p>Electronic paper reflects ambient light for a paper-like appearance. After an update, <a target="_blank" rel="noopener noreferrer" href="https://www.eink.com/tech/detail/Benefits">the display needs no power to retain a static image</a>, making it suitable for calendars, photos and reminders. With infrequent refreshes and long standby periods, even a coin-cell-powered tag can offer long battery life. Actual runtime depends on battery capacity, refresh frequency, Bluetooth use and the hardware.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://solar2ain.github.io/ink-tag-manual/">Illustrated manual</a> · <a target="_blank" rel="noopener noreferrer" href="https://solar2ain.github.io/ink-tag/">Open WebUI</a> · <a target="_blank" rel="noopener noreferrer" href="en/webui.html#install-and-open">Use the local client</a> · <a target="_blank" rel="noopener noreferrer" href="CHANGELOG.html">Changelog</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="en/projects.html">Project ideas</a> · Build photos, parts and assembly tips for a desktop calendar, magnetic mini clock, personal finder tag and four-colour electronic photo frame.</p>
+<p><img alt="A selection of InkTag devices with different controllers, sizes and screen palettes" src="assets/devices/supported-devices.webp" /></p>
+<p>Some supported devices in use. See <a target="_blank" rel="noopener noreferrer" href="en/supported-devices.html">supported devices</a> and <a target="_blank" rel="noopener noreferrer" href="en/tested-screens.html">tested panels</a> for board markings and exact panel configurations.</p>
+<h2 id="quick-start">Quick start</h2>
+<h3 id="1-prepare-a-device-and-browser">1. Prepare a device and browser</h3>
+<p>Use a device already running compatible InkTag firmware, with stable power and Bluetooth enabled on your computer or phone. Use Chrome or Edge on desktop. On iPhone/iPad, use <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/id1492822055">Bluefy</a>. On Android, prefer Chrome. Open the site in that browser rather than an embedded WeChat/in-app window, and grant Bluetooth permission.</p>
+<p>Stock devices need an appropriate first installation. Read <a target="_blank" rel="noopener noreferrer" href="en/flash.html">complete flashing</a> and identify the controller and board first. Choose the firmware, board configuration and tools for your exact device, install them, then connect to InkTag. Available files are listed in the <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/releases">Release attachments</a>.</p>
+<h3 id="2-open-the-webui-and-connect">2. Open the WebUI and connect</h3>
+<p>Open <a target="_blank" rel="noopener noreferrer" href="https://solar2ain.github.io/ink-tag/">InkTag WebUI</a> or the local <a target="_blank" rel="noopener noreferrer" href="../InkTag-WebUI.html">standalone HTML page</a> in a compatible browser, click Connect, and select your device in the browser's Bluetooth chooser. Factory names look like <code>IKT_TL_1234</code>; a name ending in <code>_OTA</code> identifies Recovery mode.</p>
+<p>The standalone page needs no local server or website deployment. Download or clone the repository and keep the HTML and accompanying resources in <code>webui-standalone/</code> together. Find location queries still require the local client.</p>
+<p>In Settings, check the controller, firmware version and screen configuration. Confirm the actual size, colours and orientation. If Bluetooth is unavailable or the device cannot be found, see <a target="_blank" rel="noopener noreferrer" href="en/faq.html">connection help</a> or try desktop Chrome/Edge.</p>
+<h3 id="3-send-your-first-picture">3. Send your first picture</h3>
+<p>Open Images, import a photo, and adjust cropping, orientation and dithering. Check the preview, choose Send to device, select Display once, and confirm.</p>
+<p>Wait for both transfer and screen refresh to finish. Flashing during a full refresh is normal; the screen may still be updating after transfer reaches 100%.</p>
+<h3 id="4-try-calendars-the-canvas-and-slideshows">4. Try calendars, the canvas and slideshows</h3>
+<ul>
+<li>Select the built-in calendar or clock in display settings.</li>
+<li>Open Create to edit a template or blank canvas with text, images and QR codes. You can send a template without first saving it as a page.</li>
+<li>Save pictures to image slots and enable a slideshow. When storage is full, select an existing slot to replace.</li>
+</ul>
+<p>You can disconnect after completion. The device retains its picture, and supported built-in calendars, clocks and stored-image slideshows continue according to its settings.</p>
+<p>See the <a target="_blank" rel="noopener noreferrer" href="https://solar2ain.github.io/ink-tag-manual/">illustrated manual</a> and <a target="_blank" rel="noopener noreferrer" href="en/getting-started.html">getting started</a> for more detail.</p>
+<h2 id="basic-and-pro-features">BASIC and PRO features</h2>
+<p>InkTag BASIC covers most everyday needs (it can usually use the full external image storage, such as the 2 MiB of external flash available for image slots on the ZKC42B). InkTag PRO adds advanced and experimental features. Feature availability depends on the connected device.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Usage notes</strong></p>
+<p>InkTag firmware is free to use. The project provides no purchase links. If you bought a device or related service from a merchant, contact that seller for purchase-related problems.</p>
+<p>Obtain PRO firmware through the <a target="_blank" rel="noopener noreferrer" href="https://qun.qq.com/universal-share/share?ac=1&amp;amp;busi_data=eyJncm91cENvZGUiOiI0MTg0NDY5ODMiLCJ0b2tlbiI6ImRPVW00UnZxcWNKTU41M1JXZTQrRGpDeDRqTzI5UDkrTkdPb2U0Y1JGbE00MlcreFRuNnpkSU9QWkF3d01lTEEifQ%3D%3D&amp;amp;data=vETdxuw2M9SvyY0uJLAPuFrwhYCMPMCkYfiu-HzwB4-vWHpF2Jo9CtUXgTsNHzOrklunriznP8R1fytCHQWXpQ&amp;amp;svctype=4&amp;amp;tempid=h5_group_info">InkTag QQ group 418446983</a>. See <a target="_blank" rel="noopener noreferrer" href="en/pro.html#get-pro-firmware">PRO firmware and group access</a>. Most PRO features are experimental.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>🆓 BASIC</th>
+<th>✨ PRO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Images, built-in calendar, clock, device page and QR codes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Crop, rotate, dither, editable canvas and device preview</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Stored images and slideshow</td>
+<td>Uses available storage</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Screen, orientation, display and LED routing</td>
+<td>Where supported</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Status LEDs and adapted buttons/buzzer</td>
+<td>Where supported</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Bluetooth, diagnostics, OTA and Recovery</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Passive NFC device link</td>
+<td>—</td>
+<td>With supported hardware</td>
+</tr>
+<tr>
+<td>Host pages and custom delivery</td>
+<td>Edit and preview</td>
+<td>Advanced content admission follows device entitlement; scheduled delivery requires an online host</td>
+</tr>
+<tr>
+<td>Switch pages or image slots with NFC phone commands</td>
+<td>—</td>
+<td>With supported hardware</td>
+</tr>
+<tr>
+<td>Advanced screen control</td>
+<td>—</td>
+<td>Partial refresh on selected screens and E6 six-colour control, with compatible hardware, wiring and drivers</td>
+</tr>
+<tr>
+<td>User fonts, BLE rename, optional device password</td>
+<td>—</td>
+<td>Where supported</td>
+</tr>
+<tr>
+<td>Adjust/hide InkTag branding</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Anti-loss tracker (Apple Find My network)</td>
+<td>—</td>
+<td>Experimental; register/control broadcasts online, query locations through a local service</td>
+</tr>
+<tr>
+<td>NFC image transfer</td>
+<td>—</td>
+<td>Available with supported NFC hardware and a compatible app. See the <a target="_blank" rel="noopener noreferrer" href="en/pro.html">PRO guide</a>.</td>
+</tr>
+<tr>
+<td>Custom dynamic device layouts (planned)</td>
+<td>—</td>
+<td>Planned PRO feature; not yet available</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DA14585 and nRF52811 offer BASIC only.</strong> See <a target="_blank" rel="noopener noreferrer" href="en/devices.html#image-capacity">image capacity</a> for storage sizes and estimates. Partial-refresh clocks still perform a daily full refresh and use more power than infrequent image updates. Offline E6 conversion is available in BASIC.</p>
+<p>See <a target="_blank" rel="noopener noreferrer" href="en/pro.html">PRO</a>, <a target="_blank" rel="noopener noreferrer" href="en/host-pages.html">host pages</a>, and <a target="_blank" rel="noopener noreferrer" href="en/devices.html">screens</a>. Custom device-executed layouts remain planned. NFC image transfer and delayed shutdown of connectable Bluetooth advertising are available on supported PRO devices.</p>
+<p>To build BASIC yourself, see the <a target="_blank" rel="noopener noreferrer" href="build-firmware.en.html">BASIC build guide</a>.</p>
+<h2 id="low-power-and-battery-life">Low power and battery life</h2>
+<p>An e-paper panel retains its image between refreshes. Most measured boards draw about <strong>2–3 µA</strong> between advertising events and average <strong>30–40 µA</strong> with one ordinary Bluetooth advertisement per second. Find My advertising adds an estimated <strong>15–20 µA</strong>.</p>
+<p>With <strong>200 mAh</strong> of usable capacity and one calendar refresh per day, expect about <strong>6.6–8.6 months</strong> with ordinary Bluetooth advertising, or <strong>4.4–5.9 months</strong> with Find My also enabled. A clock drawing <strong>5–10 mA</strong> during a <strong>2–3 second</strong> partial refresh every minute would last about <strong>15–43 days</strong> with ordinary Bluetooth advertising. See <a target="_blank" rel="noopener noreferrer" href="en/power.html">Low power and battery life</a> for the assumptions, measurements and calculations.</p>
+<h2 id="supported-controllers">Supported controllers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Manufacturer</th>
+<th>Controllers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goodix</td>
+<td>GR5331, GR5513, GR5515</td>
+</tr>
+<tr>
+<td>OnMicro</td>
+<td>OM6626</td>
+</tr>
+<tr>
+<td>Telink</td>
+<td>TLSR8359 (HS9118)</td>
+</tr>
+<tr>
+<td>Nordic</td>
+<td>nRF52832, nRF52811</td>
+</tr>
+<tr>
+<td>Renesas, formerly Dialog</td>
+<td>DA14585</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a target="_blank" rel="noopener noreferrer" href="en/supported-devices.html">supported devices</a> for board markings, product names and limitations, and <a target="_blank" rel="noopener noreferrer" href="en/tested-screens.html">tested screens</a> for panels, tested use and partial refresh. A supported controller does not make every board using it compatible.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>This release includes the WebUI, CLI, and BASIC firmware source for the supported controllers.</p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="build-firmware.en.html">Build firmware</a> with the SDK and toolchain for your controller. See the <a target="_blank" rel="noopener noreferrer" href="build-firmware.en.html#onmicro-om6626">OM6626 SDK and build steps</a> or the <a target="_blank" rel="noopener noreferrer" href="build-firmware.en.html#nordic-nrf52811">nRF52811 build and packaging steps</a>.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="build-webui.en.html">Build WebUI</a> with Node.js to preview changes or produce static and standalone builds.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="cli/README.en.html">Install and develop the CLI</a> in a Python environment.</li>
+</ul>
+<h2 id="choose-how-to-use-inktag">Choose how to use InkTag</h2>
+<h3 id="online-webui">Online WebUI</h3>
+<p>The image page supports crop, canvas rotation, dithering, preview, display-only and stored-slot delivery. The canvas offers text, images, QR codes, weather and date-card templates. Settings expose only capabilities supported by the connected firmware.</p>
+<p>Find is experimental anti-loss based on nearby participants in Apple's Find My network, not real-time GPS. Small labels can be carried with personal belongings. Register online, save an encrypted transfer backup and import it into a local client for location queries. You can also export all tags encrypted when moving computers; see <a target="_blank" rel="noopener noreferrer" href="en/find.html">Find queries and migration</a>.</p>
+<p>Use the online site without installation, or the local service for persistent data and Find. Runtime packages do not require Node.js. See <a target="_blank" rel="noopener noreferrer" href="en/webui.html">WebUI</a> and <a target="_blank" rel="noopener noreferrer" href="en/github-pages.html">online versus local</a>.</p>
+<h3 id="cli-for-batch-operations-and-automation">CLI for batch operations and automation</h3>
+<p>Install Python 3.11 or newer, download/clone this repository or extract the complete CLI ZIP, and enter the root containing both <code>cli/</code> and <code>webui/</code>. Use the unified installer:</p>
+<p><strong>Windows:</strong></p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install_inktag.ps1
+</code></pre>
+<p><strong>macOS / Linux:</strong></p>
+<pre><code class="language-sh">sh install_inktag.sh
+</code></pre>
+<p>This installs the CLI into <code>cli/.venv</code> and automatically installs the <strong>local Find query service dependencies</strong> in a separate <code>find/runtime/.venv</code> under the per-user data directory. It then starts local WebUI and Find in the background (<code>webui start</code>); closing the terminal does not stop them. Setup prints copyable start, stop, status and log commands. New macOS installations store data and logs in <code>~/.inktag/</code>; an existing legacy directory is retained to preserve sessions and tags. System Python is unchanged; installation does not log into Apple, connect devices or clear existing data.</p>
+<p>The installer uses the included <code>webui/dist/static/</code> build and requires no Node.js. To update a modified WebUI, follow the <a target="_blank" rel="noopener noreferrer" href="build-webui.en.html">WebUI build guide</a> and rerun the installer.</p>
+<p>First setup requires internet access. macOS uses native system authentication and does not need 7-Zip or the Apple image below. Location queries on Linux are not yet qualified.</p>
+<p><strong>Windows prerequisites:</strong></p>
+<p>Install the <a target="_blank" rel="noopener noreferrer" href="https://www.7-zip.org/download.html">full version of 7-Zip</a> first (usually x64, using the default installation folder), then run the installation command above. First-time Find setup downloads and extracts about 292 MB of authentication components, so internet access is required.</p>
+<p>Approve the administrator prompt when installing 7-Zip. If InkTag setup reports <strong>Access denied</strong> or <code>WinError 5</code>, use an administrator account with access to the indicated data folder and rerun PowerShell <strong>as administrator</strong>. Do not delete existing data.</p>
+<p>Normal InkTag use with your own writable data folder does not require administrator privileges.</p>
+<p>To install without starting, run <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\install_inktag.ps1 --prepare-only</code> on Windows or <code>sh install_inktag.sh --prepare-only</code> on macOS/Linux. After installation, choose either method below; command arguments are the same.</p>
+<h4 id="method-1-run-the-client-script-without-activation">Method 1: run the client script without activation</h4>
+<p>Run from the repository or complete CLI package root. The script uses Python in <code>cli/.venv</code>; no global PATH entry is required.</p>
+<p><strong>Windows PowerShell:</strong></p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\cli\inktag.ps1 device scan
+</code></pre>
+<p><strong>macOS/Linux:</strong></p>
+<pre><code class="language-sh">bash cli/inktag.sh device scan
+</code></pre>
+<p>Replace <code>device scan</code> with another command, such as <code>device -n B892 info</code>, or use <code>--help</code>. If <code>cli/.venv</code> does not exist yet, run the installer first. These client scripts do not install Python itself.</p>
+<h4 id="method-2-activate-the-python-environment-and-use-inktag-cli">Method 2: activate the Python environment and use <code>inktag-cli</code></h4>
+<p>Prepare <code>cli/.venv</code> using the unified installer above, then activate it in your current terminal:</p>
+<p><strong>Windows PowerShell:</strong></p>
+<pre><code class="language-powershell">. .\cli\.venv\Scripts\Activate.ps1
+inktag-cli device scan
+</code></pre>
+<p><strong>macOS/Linux:</strong></p>
+<pre><code class="language-sh">source cli/.venv/bin/activate
+inktag-cli device scan
+</code></pre>
+<p>Activate again in each new terminal; run <code>deactivate</code> to leave. If policy blocks the activation script, use Method 1 instead of changing system execution policy.</p>
+<p>For a manually installed CLI-only environment, first install Python3.11+ and follow the <a target="_blank" rel="noopener noreferrer" href="en/cli.html">CLI guide</a> to create a virtual environment and install <code>cli/</code>. Use the unified installer when you need Find queries so its dependencies are prepared as well. Rerun the installer after updates.</p>
+<p>The examples below use <code>inktag-cli</code> after activation. For Method 1, replace that prefix with the client script invocation:</p>
+<pre><code class="language-console">inktag-cli device --ble-name IKT_TL_1234 info
+inktag-cli display --ble-name IKT_TL_1234 calendar
+inktag-cli image --ble-name IKT_TL_1234 upload photo.jpg --slot next --name photo
+inktag-cli device --ble-name IKT_TL_1234 slot list
+inktag-cli device --ble-name IKT_TL_1234 display slideshow start --interval 5m
+inktag-cli device --ble-name IKT_TL_1234 display slideshow stop
+</code></pre>
+<p>Replace the name and path with your device and image. Disconnect the same device from WebUI before using the CLI. See <a target="_blank" rel="noopener noreferrer" href="en/cli.html">CLI usage</a> for commands, credential caching and troubleshooting.</p>
+<h3 id="local-service-enable-find-device-track-recording">Local service: enable Find device track recording</h3>
+<p>The repository and complete CLI ZIP include local WebUI and the Find query service; no separate server package is needed. Use the unified installer initially, then start with the same client commands:</p>
+<p><strong>Windows:</strong></p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\cli\inktag.ps1 webui start --repo . --enable-tls
+</code></pre>
+<p><strong>macOS/Linux:</strong></p>
+<pre><code class="language-sh">bash cli/inktag.sh webui start --repo . --enable-tls
+</code></pre>
+<p>With an activated Python environment, use:</p>
+<pre><code class="language-console">inktag-cli webui start --repo . --enable-tls
+</code></pre>
+<p>Open Find in the local WebUI, log in to your query account, register a tag or import its existing information, then choose “Start recording”. Keep the local service and network available so it can query periodically and save received location reports. A new location is not guaranteed for every query. See <a target="_blank" rel="noopener noreferrer" href="en/webui.html">WebUI usage</a> for installation/LAN access and <a target="_blank" rel="noopener noreferrer" href="en/find.html">Find queries and migration</a>.</p>
+<h2 id="complete-flashing-and-ota">Complete flashing and OTA</h2>
+<p>The firmware bundle and <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/tree/main/release/firmware">release/firmware/</a> in this repository include OTA and Full firmware, flashing BAT files, and board presets for supported targets.</p>
+<p>Stock devices and wired recovery require an exact-controller, exact-board complete-flashing package. This clears MCU-side settings/data; heed the tool's scope warning, preserve identity/calibration and keep stock backups. Some boards retain a separate external image Flash as explicitly stated by the tool.</p>
+<p>Prefer OTA for an existing InkTag installation. Connect in Settings → Firmware to see available firmware packages or select a local signed application. Wait for application attestation and reconnection; 100% transfer is not completion. After a failure, reconnect to confirm the current role/result, then select a matching package to retry if needed; never blindly replay an uncertain write.</p>
+<p>Download firmware, programmer tools and clients from the actual <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/releases">Release attachments</a>. Unlisted files are not available; never substitute a similar name or screen size. See <a target="_blank" rel="noopener noreferrer" href="en/flash.html">complete flashing</a>, <a target="_blank" rel="noopener noreferrer" href="en/ota.html">OTA/Recovery</a> and <a target="_blank" rel="noopener noreferrer" href="en/updates.html">client updates</a>.</p>
+<h2 id="help-and-privacy">Help and privacy</h2>
+<p>E-paper has limited native colours and flashes during full updates. Low temperatures may slow refresh. For connection/display/login issues, see <a target="_blank" rel="noopener noreferrer" href="en/faq.html">FAQ</a>. Do not share passwords, activation codes, Find keys, sessions or location history; read <a target="_blank" rel="noopener noreferrer" href="SECURITY.html">security/privacy</a>.</p>
+<h2 id="feedback-and-contributions">Feedback and contributions</h2>
+<p>InkTag supports many combinations of controllers, boards, and displays. The current tests cover only part of that range. Hardware test results, flashing tutorials, and documentation improvements are welcome.</p>
+<p>Please include the controller, PCB model, firmware and client versions, steps to reproduce, and the error you saw. Redact any logs you share. <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/issues">Open an issue</a></p>
+<p>Pull requests are welcome for fixes, tutorials, and better-looking, readable templates for different e-paper sizes. <a target="_blank" rel="noopener noreferrer" href="https://github.com/solar2ain/ink-tag/pulls">Open a pull request</a></p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>See the <a target="_blank" rel="noopener noreferrer" href="RELEASE_NOTES.html#community-contributions">release notes</a> for this version's community hardware contributions.</p>
+<p>We thank the authors and contributors of the following projects.</p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/tsl0922/EPD-nRF5">EPD-nRF5</a> — InkTag drew heavily on this project in its early development, particularly for e-paper drivers and calendar features.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/atc1441/ATC_TLSR_Paper">ATC_TLSR_Paper</a> — Hardware documentation and an open implementation for Hanshow TLSR8359 labels.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/paperlesspaper/epdoptimize">epdoptimize</a> — Color quantization and dithering for e-paper images.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/olikraus/U8g2_for_Adafruit_GFX">U8g2 for Adafruit GFX</a> and the WenQuanYi font project — Glyph rendering and Chinese font resources.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/malmeloo/FindMy.py">FindMy.py</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/sacca97/os-findmy-e">os-findmy-e</a> — Find queries and local authentication support.</li>
+</ul>
+<p>We also thank Leafer, React, Lucide, the controller tooling ecosystem, and everyone who contributed hardware, testing, or feedback. <a target="_blank" rel="noopener noreferrer" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></p>
+<p>The creation editor uses <a target="_blank" rel="noopener noreferrer" href="https://github.com/TakWolf/fusion-pixel-font">Fusion Pixel</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/Astro-2539/ZLabs-Pixel-12px">Z Labs Pixel CN</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/DWNfonts/MuzaiPixel">Muzai Pixel</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/Warren2060/ChillBitmap">Chill Bitmap</a>, and <a target="_blank" rel="noopener noreferrer" href="https://sources.debian.org/src/xfonts-wqy/1.0.0~rc1-8/">WenQuanYi Bitmap Song</a>. Thanks to their authors and contributors.</p>
+<h2 id="license">License</h2>
+<p>InkTag-owned BASIC firmware, WebUI, and CLI source use <a target="_blank" rel="noopener noreferrer" href="../licenses/AGPL-3.0.txt">GNU AGPL v3</a>. PRO firmware and third-party works retain their accompanying terms. See <a target="_blank" rel="noopener noreferrer" href="THIRD_PARTY_NOTICES.html#创作字体-creation-fonts">third-party notices</a> for creation font licenses and sources.</p>
+<p>User documentation © InkTag contributors, licensed under <a target="_blank" rel="noopener noreferrer" href="../licenses/AGPL-3.0.txt">AGPL-3.0-only</a>.</p></main></body></html>

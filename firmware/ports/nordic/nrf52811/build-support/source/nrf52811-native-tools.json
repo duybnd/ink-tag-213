@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "toolsVersion": "0.2.2.6",
+  "files": [
+    "INITIALIZATION.en.md",
+    "INITIALIZATION.md",
+    "assets/full-writer.bin",
+    "assets/full-writer.json",
+    "configs/EL022HWRL-A0.toml",
+    "configs/EL022HWRL.toml",
+    "flash-hex.bat",
+    "flash-zh.bat",
+    "flash.bat",
+    "generate-hex.bat",
+    "internal/external-full-writer.c",
+    "internal/external-full-writer.ld",
+    "internal/flash-log.bat",
+    "internal/initialization-bytes.cs",
+    "internal/initialization-close-zh.txt",
+    "internal/initialization-dependencies.json",
+    "internal/initialization-format.ps1",
+    "internal/initialization-jlink.ps1",
+    "internal/initialization-messages.json",
+    "internal/initialization-screen-rules.json",
+    "internal/initialization-session.ps1",
+    "internal/initialization.ps1"
+  ]
+}
