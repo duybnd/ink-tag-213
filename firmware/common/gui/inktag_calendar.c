@@ -8,27 +8,27 @@
 
 #define LUNAR_YEAR_RECORD_COUNT 55u
 
-const char Lunar_MonthString[13][7] = {"----", "正月", "二月", "三月", "四月", "五月", "六月",
-                                       "七月", "八月", "九月", "十月", "冬月", "腊月"};
+const char Lunar_MonthString[13][10] = {"----", "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6",
+                                       "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"};
 
-const char Lunar_MonthLeapString[2][4] = {" ", "闰"};
+const char Lunar_MonthLeapString[2][12] = {" ", "Nhuận "};
 
-const char Lunar_DateString[31][7] = {"----", "初一", "初二", "初三", "初四", "初五", "初六", "初七",
-                                      "初八", "初九", "初十", "十一", "十二", "十三", "十四", "十五",
-                                      "十六", "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三",
-                                      "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"};
+const char Lunar_DateString[31][7] = {"----", "1", "2", "3", "4", "5", "6", "7",
+                                      "8", "9", "10", "11", "12", "13", "14", "15",
+                                      "16", "17", "18", "19", "20", "21", "22", "23",
+                                      "24", "25", "26", "27", "28", "29", "30"};
 
-const char Lunar_DayString[7][4] = {"日", "一", "二", "三", "四", "五", "六"};
+const char Lunar_DayString[7][4] = {"CN", "T1", "T2", "T3", "T4", "T5", "T6"};
 
-const char Lunar_ZodiacString[12][4] = {"猴", "鸡", "狗", "猪", "鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊"};
+const char Lunar_ZodiacString[12][10] = {"Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"};
 
-const char Lunar_StemStrig[10][4] = {"庚", "辛", "壬", "癸", "甲", "乙", "丙", "丁", "戊", "己"};
+const char Lunar_StemStrig[10][10] = {"Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"};
 
-const char Lunar_BranchStrig[12][4] = {"申", "酉", "戌", "亥", "子", "丑", "寅", "卯", "辰", "巳", "午", "未"};
+const char Lunar_BranchStrig[12][10] = {"Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"};
 
-const char JieQiStr[24][7] = {
-    "小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至",
-    "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至",
+const char JieQiStr[24][16] = {
+    "Tiểu Hàn", "Đại Hàn", "Lập Xuân", "Vũ Thủy", "Kinh Trập", "Xuân Phân", "Thanh Minh", "Cốc Vũ", "Lập Hạ", "Tiểu Mãn", "Mang Chủng", "Hạ Chí",
+    "Tiểu Thử", "Đại Thử", "Lập Thu", "Xử Thử", "Bạch Lộ", "Thu Phân", "Hàn Lộ", "Sương Giáng", "Lập Đông", "Tiểu Tuyết", "Đại Tuyết", "Đông Chí",
 };
 
 #if defined(INKTAG_GUI_EXTERNAL_FONT_ASSETS)
