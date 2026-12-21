@@ -16,6 +16,6 @@ Default `make` or `make nrf52811-aesl` builds unsigned App, Recovery and GUI ass
 
 ## Device configuration
 
-The device page identifies the board as `nrf52811_asel22`. The application advertises as `IKT_NRF_XXXX`; Recovery uses the same device address and appends `_OTA` to the name. The user label is independent of the advertising name.
+The device page identifies the board as `nrf52811_asel22`. The application advertises as `NRF_EPD_XXXX`; Recovery uses the same device address and appends `_OTA` to the name. The user label is independent of the advertising name.
 
 Panel power enable is off while idle. Display transfers use hardware SPI at 4 MHz. Timekeeping uses a 32.768 kHz low-frequency crystal. EL029H2 and other untested panels do not inherit EL022H2 test results.

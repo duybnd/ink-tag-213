@@ -11,8 +11,8 @@
  * Nineteen bytes deliberately preserve the published settings ABI and leave
  * one byte of headroom in a legacy 31-byte primary advertisement:
  * 3 (Flags AD) + 2 + 19 (name AD) + 6 (manufacturer AD) = 30 bytes. */
-#define INKTAG_BLE_DEVICE_NAME_PREFIX "IKT_"
-#define INKTAG_BLE_DEVICE_NAME_PREFIX_BYTES 4u
+#define INKTAG_BLE_DEVICE_NAME_PREFIX "NRF_EPD_"
+#define INKTAG_BLE_DEVICE_NAME_PREFIX_BYTES 8u
 #define INKTAG_BLE_DEVICE_NAME_LEGACY_PREFIX "InkTag_"
 #define INKTAG_BLE_DEVICE_NAME_LEGACY_PREFIX_BYTES 7u
 #define INKTAG_BLE_DEVICE_NAME_MAX_BYTES 19u

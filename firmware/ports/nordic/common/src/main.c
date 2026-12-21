@@ -59,7 +59,7 @@
 #define CENTRAL_LINK_COUNT              0                                               /**< Number of central links used by the application. When changing this number remember to adjust the RAM settings*/
 #define PERIPHERAL_LINK_COUNT           1                                               /**< Number of peripheral links used by the application. When changing this number remember to adjust the RAM settings*/
 
-#define DEVICE_NAME                      "IKT_NRF"                                      /**< Name of device. Will be included in the advertising data. */
+#define DEVICE_NAME                      "NRF_EPD"                                      /**< Name of device. Will be included in the advertising data. */
 #define APP_ADV_INTERVAL                 INKTAG_CONNECTABLE_ADV_INTERVAL_UNITS           /**< Product-wide long-lived connectable advertising interval (1 s). */
 #define APP_ADV_TIMEOUT_IN_SECONDS       0                                              /**< Normal InkTag operation stays connectable until connected. */
 #define APP_TIMER_PRESCALER              0                                              /**< Value of the RTC1 PRESCALER register. */
