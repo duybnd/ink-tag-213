@@ -1,0 +1,238 @@
+```mermaid
+%%======================================================================
+%% InkTag Firmware — Codebase Dependency Graph
+%% Repository: ink-tag-213 (nRF52811 e-ink tag)
+%% Generated from: firmware/common/** and firmware/ports/nordic/** #include edges
+%%======================================================================
+flowchart TD
+    %%--------------------------------------------------------------
+    %% Entry point
+    %%--------------------------------------------------------------
+    MAIN[main.c<br/>ports/nordic/common/src]:::entry
+
+    %%--------------------------------------------------------------
+    %% Subgraph: boards (board abstraction / config)
+    %%--------------------------------------------------------------
+    subgraph BOARDS["boards/"]
+        BOARD_H[nrf52811_aesl.h<br/>board config]
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: ports/nordic/common/src (nRF52 port glue)
+    %%--------------------------------------------------------------
+    subgraph PORTS["ports/nordic/common/src"]
+        MAIN
+        CFG_STORE[inktag_nrf_config_store.h/.c]:::port
+        HEALTH[inktag_nrf_health.h/.c]:::port
+        RECORD_STORE[inktag_nrf_record_store.h/.c]:::port
+        IMAGE_STORE[inktag_nrf_image_store.h/.c]:::port
+        MONO_CLOCK[inktag_monotonic_clock.h/.c]:::port
+        BLE_POWER[inktag_ble_power.h]:::port
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/epd (e-paper display)
+    %%--------------------------------------------------------------
+    subgraph EPD["common/epd — EPD panel"]
+        EPD_SERVICE[inktag_epd_service.h/.c]:::common
+        EPD_CONFIG[inktag_epd_config.h/.c]:::common
+        EPD_DRIVER[inktag_epd_driver.h/.c]:::common
+        EPD_SCREEN[inktag_epd_screen.h/.c]:::common
+        EPD_WAIT[inktag_epd_wait_policy.h]:::common
+        EPD_TEMP[inktag_epd_temperature.h]:::common
+        EPD_PAGE_CYCLE[inktag_page_cycle.h/.c]:::common
+        EPD_COMMANDS[inktag_epd_commands.c]:::common
+        EPD_SSD[inktag_epd_ssd.c]:::common
+        EPD_UC[inktag_epd_uc.c]:::common
+        EPD_JD[inktag_epd_jd.c]:::common
+        EPD_RUNTIME[inktag_epd_runtime.c]:::common
+        EPD_PROTO_V2[inktag_protocol_v2.h]:::common
+        EPD_VERSION[inktag_version.h]:::common
+        BRAND_OVERLAY[inktag_brand_overlay.h/.c]:::common
+        GUI_DEVICE_QR[inktag_gui_device_qr.h]:::common
+    end
+    %%--------------------------------------------------------------
+    %% Subgraph: common/gui (drawing, fonts, calendar)
+    %%--------------------------------------------------------------
+    subgraph GUI["common/gui — drawing & fonts"]
+        GUI[inktag_gui.h/.c]:::common
+        GUI_ASSETS[inktag_gui_assets.h]:::common
+        GUI_ASSET_PKG[inktag_gui_asset_package.h/.c]:::common
+        GUI_FONTS[inktag_gui_fonts.h/.c]:::common
+        CALENDAR[inktag_calendar.h/.c]:::common
+        ADA_GFX[Adafruit_GFX.h/.c]:::common
+        DISPLAY_SETTINGS[inktag_display_settings.h/.c]:::common
+        TEXT[inktag_text.h/.c]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/protocol (command formats, validation)
+    %%--------------------------------------------------------------
+    subgraph PROTO["common/protocol — commands"]
+        PROTO_CORE[inktag_protocol_core.h/.c]:::common
+        PROTO_V2[inktag_protocol_v2.h]:::common
+        RESOURCE_NAME[inktag_resource_name.h/.c]:::common
+        RELEASE_V1[inktag_release_v1.h]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/storage (records, settings, journal)
+    %%--------------------------------------------------------------
+    subgraph STORAGE["common/storage — records & settings"]
+        SETTINGS_RECORDS[inktag_settings_records.h/.c]:::common
+        SETTINGS_JOURNAL[inktag_settings_journal.h/.c]:::common
+        PUBLIC_CACHE_RETIRE[inktag_public_cache_retirement.h/.c]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/lifecycle (reset, data-clear, recovery)
+    %%--------------------------------------------------------------
+    subgraph LIFECYCLE["common/lifecycle — reset & clear"]
+        LIFECYCLE[inktag_lifecycle.h/.c]:::common
+        LIFECYCLE_PENDING[inktag_lifecycle_pending.h/.c]:::common
+        RECOVERY[inktag_recovery.h/.c]:::common
+        SWAP[inktag_swap.h/.c]:::common
+        COOP_SNAPSHOT[inktag_cooperative_snapshot.h]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/services (input, ble, power, status, security, time, ota)
+    %%--------------------------------------------------------------
+    subgraph SERVICES["common/services — product services"]
+        INPUT[inktag_input.h/.c]:::common
+        INPUT_SIM[inktag_input_simulation.h/.c]:::common
+        POWER[inktag_power.h/.c]:::common
+        STATUS[inktag_status.h/.c]:::common
+        SECURITY[inktag_sha256.h/.c]:::common
+        WALL_CLOCK[inktag_wall_clock.h/.c]:::common
+        ELAPSED_CLOCK[inktag_elapsed_clock.h/.c]:::common
+        SOAK_TELEMETRY[inktag_soak_telemetry.h/.c]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: common/other (packbits, pin_config)
+    %%--------------------------------------------------------------
+    subgraph OTHER["common/ — utilities"]
+        PACKBITS[inktag_packbits.h/.c]:::common
+        PIN_CONFIG[inktag_pin_config.h/.c]:::common
+    end
+
+    %%--------------------------------------------------------------
+    %% Subgraph: tools (build / sdk / ota / calendar / source / version / emulator)
+    %%--------------------------------------------------------------
+    subgraph TOOLS["tools/ — build & release scripts"]
+        BUILD_FULL[tools/build/build-full.py]:::tool
+        CHECK_NORDIC[tools/sdk/check-nordic-inputs.py]:::tool
+        PRIMARY_CHECKOUT[tools/sdk/primary-checkout.py]:::tool
+        MATER_DFU_REQ[tools/sdk/materialize-nordic-dfu-request.py]:::tool
+        MATER_DFU_RESUME[tools/sdk/materialize-nordic-dfu-resume.py]:::tool
+        MATER_DFU_VAL[tools/sdk/materialize-nordic-dfu-validation.py]:::tool
+        MATER_RECOVERY[tools/sdk/materialize-nordic-recovery-events.py]:::tool
+        MATER_STARTUP[tools/sdk/materialize-nrf52811-startup.py]:::tool
+        PACKAGE_OTA[tools/ota/package-nrf52811.py]:::tool
+        SYNC_VERSION[tools/version/sync-version.py]:::tool
+        EXPORT_FREE[tools/source/export-free.py]:::tool
+        VALIDATE_FREE[tools/source/validate-free.py]:::tool
+        GEN_SOLAR[tools/calendar/generate-solar-terms.py]:::tool
+        EMULATOR[tools/emulator/emulator.c]:::tool
+    end
+    %%======================================================================
+    %% Dependency edges (file -> header it includes)
+    %%======================================================================
+
+    %% main.c (entry) -> port glue
+    MAIN --> CFG_STORE
+    MAIN --> HEALTH
+    MAIN --> MONO_CLOCK
+    MAIN --> BLE_POWER
+    MAIN --> SOAK_TELEMETRY
+    MAIN --> EPD_SERVICE
+
+    %% board config
+    MAIN -.-> BOARD_H
+    EPD_CONFIG -.-> BOARD_H
+    EPD_DRIVER -.-> BOARD_H
+    EPD_SERVICE -.-> BOARD_H
+    EPD_SSD -.-> BOARD_H
+
+    %% EPD service pulls in many subsystems
+    EPD_SERVICE --> EPD_CONFIG
+    EPD_SERVICE --> EPD_DRIVER
+    EPD_SERVICE --> EPD_SCREEN
+    EPD_SERVICE --> EPD_PAGE_CYCLE
+    EPD_SERVICE --> GUI_DEVICE_QR
+    EPD_SERVICE --> LIFECYCLE
+    EPD_SERVICE --> PROTO_CORE
+    EPD_SERVICE --> SOAK_TELEMETRY
+    EPD_SERVICE --> BRAND_OVERLAY
+    EPD_SERVICE --> CFG_STORE
+    EPD_SERVICE --> STATUS
+    EPD_SERVICE --> HEALTH
+    EPD_SERVICE --> RECORD_STORE
+    EPD_SERVICE --> IMAGE_STORE
+    EPD_SERVICE --> EPD_VERSION
+    EPD_SERVICE --> MONO_CLOCK
+
+    %% EPD config chain
+    EPD_CONFIG --> EPD_SCREEN
+    EPD_CONFIG --> EPD_PAGE_CYCLE
+    EPD_CONFIG --> PROTO_CORE
+    EPD_CONFIG --> SETTINGS_JOURNAL
+    EPD_CONFIG --> TEXT
+    EPD_CONFIG --> DISPLAY_SETTINGS
+
+    %% EPD driver chain
+    EPD_DRIVER --> EPD_CONFIG
+    EPD_DRIVER --> EPD_SCREEN
+    EPD_DRIVER --> EPD_WAIT
+    EPD_JD --> EPD_DRIVER
+    EPD_RUNTIME --> EPD_DRIVER
+    EPD_SSD --> EPD_DRIVER
+    EPD_SSD --> EPD_TEMP
+    EPD_UC --> EPD_DRIVER
+    EPD_UC --> EPD_TEMP
+
+    %% EPD screen / protocol_v2
+    EPD_SCREEN --> EPD_PROTO_V2
+    BRAND_OVERLAY -.-> EPD_SCREEN
+
+    %% page_cycle <-> epd_config
+    EPD_PAGE_CYCLE --> EPD_CONFIG
+
+    %% GUI chain
+    GUI --> DISPLAY_SETTINGS
+    GUI --> GUI_ASSETS
+    CALENDAR --> GUI_FONTS
+    GUI_FONTS --> GUI_ASSETS
+    GUI_DEVICE_QR --> GUI_FONTS
+    GUI_ASSET_PKG --> GUI_DEVICE_QR
+
+    %% Protocol chain
+    PROTO_CORE --> PROTO_V2
+    PROTO_CORE --> RELEASE_V1
+    EPD_PROTO_V2 ==== PROTO_V2
+    INPUT_SIM --> PROTO_V2
+    LIFECYCLE --> PROTO_V2
+    COOP_SNAPSHOT --> PROTO_V2
+    DISPLAY_SETTINGS --> PROTO_V2
+    PUBLIC_CACHE_RETIRE --> PROTO_CORE
+    RESOURCE_NAME --> TEXT
+
+    %% Storage chain
+    SETTINGS_JOURNAL --> SETTINGS_RECORDS
+
+    %% Lifecycle / other
+    INPUT_SIM --> INPUT
+
+    %% cross refs
+    EPD_SERVICE -.-> TEXT
+    %%======================================================================
+    %% Styling
+    %%======================================================================
+    classDef entry fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef port fill:#f3e5f5,stroke:#4a148c,stroke-width:1px;
+    classDef common fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px;
+    classDef tool fill:#fff3e0,stroke:#e65100,stroke-width:1px;
+
+    linkStyle default stroke:#666,stroke-width:1px;
+```
