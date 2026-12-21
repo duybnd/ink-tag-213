@@ -21,17 +21,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches: [test]
-    paths:
-      - "webui/**"
-      - "tools/verify-pages.py"
-      - ".github/workflows/pages.yml"
-  pull_request:
-    paths:
-      - "webui/**"
-      - "tools/verify-pages.py"
-      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
@@ -74,7 +63,7 @@ jobs:
         working-directory: webui
         run: |
           mkdir -p dist/standalone
-          cp -a ../webui-standalone/InkTag-WebUI.html ../webui-standalone/assets dist/standalone/
+          cp -a ../html/InkTag-WebUI.html ../html/assets dist/standalone/
           node tools/verify-builds.mjs
       - name: Build WebUI from source when dist is absent
         if: hashFiles('webui/package-lock.json') != '' && hashFiles('webui/dist/static/index.html') == ''
