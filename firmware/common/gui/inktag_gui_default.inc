@@ -411,7 +411,7 @@ static void v1_text(Adafruit_GFX* gfx, int x, int y, int width,
                       background, align, ascii ? y + (height - 8) / 2 + 8 : -1, 1);
 }
 
-static const char* const v1_date_units[] = {"年", "月", "日"};
+static const char* const v1_date_units[] = {"năm", "tháng", "ngày"};
 
 /* Same mixed-colour date construction for the header and the calendar rail. */
 static void v1_date_spans(const tm_t* time, uint16_t accent, v1_span_t* spans,
@@ -433,7 +433,7 @@ static void v1_compact_header(Adafruit_GFX* gfx, const gui_data_t* data, const t
     v1_span_t spans[9];
     v1_date_spans(time, accent, spans, numbers, 3u);
     spans[6] = (v1_span_t){" ", V1_BLACK};
-    spans[7] = (v1_span_t){"星期", V1_BLACK};
+    spans[7] = (v1_span_t){"Thứ", V1_BLACK};
     spans[8] = (v1_span_t){Lunar_DayString[time->tm_wday], accent};
     v1_set_font(gfx,u8g2_font_wqy9_t_lunar,256u);
     int gap = v1_inline_width(gfx,spans,9u)+8 > width ? 0:1;
@@ -466,14 +466,14 @@ static void v1_lunar_line(Adafruit_GFX* gfx, const gui_data_t* data,
     GFX_format(month, sizeof(month), "%s%s", Lunar_MonthLeapString[lunar->IsLeap], Lunar_MonthString[lunar->Month]);
     if (month[0] == ' ') memmove(month, month + 1, strlen(month));
     size_t length = strlen(month);
-    if (length >= 3u && memcmp(month + length - 3u, "月", 3u) == 0)
-        month[length - 3u] = '\0';
+    if (length >= 5u && memcmp(month + length - 5u, "tháng", 5u) == 0)
+        month[length - 5u] = '\0';
     uint16_t accent = v1_accent(data);
     const char* separation = !v1_compact(data) ? "  " : " ";
     v1_span_t full[] = {
-        {"星期", V1_BLACK}, {Lunar_DayString[time->tm_wday], accent}, {separation, V1_BLACK}, {stem_branch, V1_BLACK},
-        {Lunar_ZodiacString[branch], accent}, {"年", V1_BLACK}, {separation, V1_BLACK},
-        {month, accent}, {"月", V1_BLACK}, {Lunar_DateString[lunar->Date], accent},
+        {"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], accent}, {separation, V1_BLACK}, {stem_branch, V1_BLACK},
+        {Lunar_ZodiacString[branch], accent}, {"năm", V1_BLACK}, {separation, V1_BLACK},
+        {month, accent}, {"tháng", V1_BLACK}, {Lunar_DateString[lunar->Date], accent},
     };
     const v1_span_t* selected = full;
     size_t count = 10u;
@@ -710,17 +710,17 @@ static const char* v1_festival(uint16_t year, uint8_t month, uint8_t day,
                                uint8_t weekday,
                                const struct Lunar_Date* lunar) {
     static const v1_festival_t solar[] = {
-        {1, 1, "元旦节"}, {2, 14, "情人节"}, {3, 8, "妇女节"},
-        {3, 12, "植树节"}, {4, 1, "愚人节"}, {5, 1, "劳动节"},
-        {5, 4, "青年节"}, {6, 1, "儿童节"}, {7, 1, "建党节"},
-        {8, 1, "建军节"}, {9, 10, "教师节"}, {10, 1, "国庆节"},
-        {11, 1, "万圣节"}, {12, 24, "平安夜"}, {12, 25, "圣诞节"},
+        {1, 1, "Tết Dương Lịch"}, {2, 14, "Ngày Lễ Tình Nhân"}, {3, 8, "Ngày Phụ Nữ"},
+        {3, 12, "Ngày Trồng Cây"}, {4, 1, "Ngày Vội Vã"}, {5, 1, "Ngày Lao Động"},
+        {5, 4, "Ngày Thanh Niên"}, {6, 1, "Ngày Trẻ Em"}, {7, 1, "Ngày Thành Lập Đảng"},
+        {8, 1, "Ngày Thành Lập Quân Đội"}, {9, 10, "Ngày Giáo Viên"}, {10, 1, "Ngày Quốc Khả"},
+        {11, 1, "Halloween"}, {12, 24, "Đêm Lặng Yên"}, {12, 25, "Ngày Giáng Sinh"},
     };
     static const v1_festival_t lunar_days[] = {
-        {1, 1, "春节"}, {1, 15, "元宵节"}, {2, 2, "龙抬头"},
-        {5, 5, "端午节"}, {7, 7, "七夕节"}, {7, 15, "中元节"},
-        {8, 15, "中秋节"}, {9, 9, "重阳节"}, {10, 1, "寒衣节"},
-        {12, 8, "腊八节"}, {12, 30, "除夕"},
+        {1, 1, "Tết Nguyên Đán"}, {1, 15, "Tết Rằm Tháng Giêng"}, {2, 2, "Ngày Rồng Đầu Đầu"},
+        {5, 5, "Tết Đoan Ngọ"}, {7, 7, "Tết Làng Vợ"}, {7, 15, "Trung Nguyên"},
+        {8, 15, "Tết Trung Thu"}, {9, 9, "Trùng Dương"}, {10, 1, "Hàn Y"},
+        {12, 8, "Lạp Tháng Tám"}, {12, 30, "Tất Niên"},
     };
     const char* festival = v1_find_festival(lunar_days, sizeof(lunar_days) / sizeof(lunar_days[0]), lunar->Month, lunar->Date);
     if (festival) return festival;
@@ -737,20 +737,20 @@ static const char* v1_festival(uint16_t year, uint8_t month, uint8_t day,
         }
         struct Lunar_Date next_lunar;
         LUNAR_SolarToLunar(&next_lunar, next_year, next_month, next_day);
-        if (next_lunar.Month == 1u && next_lunar.Date == 1u) return "除夕";
+        if (next_lunar.Month == 1u && next_lunar.Date == 1u) return "Tất Niên";
     }
     if (month == 5u && weekday == 0u && day >= 8u && day <= 14u)
-        return "母亲节";
+        return "Ngày Mẹ";
     if (month == 6u && weekday == 0u && day >= 15u && day <= 21u)
-        return "父亲节";
+        return "Ngày Cha";
     if (month == 11u && weekday == 4u && day >= 22u && day <= 28u)
-        return "感恩节";
+        return "Ngày Lễ Tạ Ơn";
     festival = v1_find_festival(solar, sizeof(solar) / sizeof(solar[0]), month, day);
     if (festival) return festival;
     uint8_t solar_term_day = 0u;
     if (GetJieQi(year, month, day, &solar_term_day) && solar_term_day == day) {
         uint8_t index = (uint8_t)((month - 1u) * 2u + (day >= 15u ? 1u : 0u));
-        return index == 6u ? "清明节" : JieQiStr[index];
+        return index == 6u ? "Tết Thanh Minh" : JieQiStr[index];
     }
     return NULL;
 }
@@ -920,7 +920,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
                     GFX_fillCircle(gfx, mark_x + 6, mark_baseline - 5, 8, V1_WHITE);
                     GFX_drawCircle(gfx, mark_x + 6, mark_baseline - 5, 8, accent);
                 }
-                v1_span_t mark = {work ? "班" : "休", work ? V1_BLACK : accent};
+                v1_span_t mark = {work ? "Làm" : "Nghỉ", work ? V1_BLACK : accent};
                 v1_inline_text_at(gfx, mark_x, cell_y + inset_y + 2, 14, 15, &mark, 1u,
                                  u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_LEFT, mark_baseline, 1);
             }
@@ -1214,7 +1214,7 @@ static void V1_TEXT_SHARED v1_wide_date(Adafruit_GFX* gfx, const gui_data_t* dat
     v1_run_t week[] = {
         {"[", u8g2_font_wqy9_t_lunar, V1_BLACK, data->width > 500u ? 384u : 256u, 10},
         {number, data->width > 500u ? u8g2_font_helvB14_tn : u8g2_font_wqy9_t_lunar, accent, 256u, 1},
-        {"周", unit, V1_BLACK, 256u, 1},
+        {"Tuần", unit, V1_BLACK, 256u, 1},
         {"]", u8g2_font_wqy9_t_lunar, V1_BLACK, data->width > 500u ? 384u : 256u, data->width > 500u ? -2 : 0},
     };
     v1_native_runs(gfx, week, 4u, x, baseline);
@@ -1260,8 +1260,8 @@ static int V1_TEXT_SHARED v1_countdown(Adafruit_GFX* gfx, const gui_data_t* data
     GFX_format(number, sizeof(number), "%u", days);
     const uint8_t* body = data->width > 500u ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
     v1_run_t runs[] = {
-        {"离", body, V1_BLACK, 256u, 0}, {"", font, v1_accent(data), data->width > 500u ? 320u : 256u, 2},
-        {number, body, V1_BLACK, 256u, 3}, {"天", body, V1_BLACK, 256u, 1},
+        {"Còn", body, V1_BLACK, 256u, 0}, {"", font, v1_accent(data), data->width > 500u ? 320u : 256u, 2},
+        {number, body, V1_BLACK, 256u, 3}, {"ngày", body, V1_BLACK, 256u, 1},
     };
     int fixed_width = v1_native_runs(gfx, runs, 4u, 0, -1);
     v1_set_font(gfx, font, runs[1].scale);
@@ -1351,7 +1351,7 @@ static void v1_calendar(Adafruit_GFX* gfx, tm_t* time,
         v1_inline_text_at(gfx, rail_x + 2, month_y + 3, rail - 4, month_height - 5, spans, 4u,
                          u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          month_y + (month_height - 14) / 2 + 12, 1);
-        v1_span_t weekday[] = {{"星期", V1_BLACK}, {Lunar_DayString[time->tm_wday], v1_accent(data)}};
+        v1_span_t weekday[] = {{"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], v1_accent(data)}};
         v1_inline_text_at(gfx, rail_x + 2, bottom - bluetooth_height, rail - 4, bluetooth_height,
                          weekday, 2u, u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          bottom - bluetooth_height + (bluetooth_height - 11) / 2 + 11, 1);
