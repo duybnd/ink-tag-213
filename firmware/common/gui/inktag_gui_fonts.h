@@ -6,22 +6,22 @@
 /**
  * Character list:
  * All ASCII characters (32-128)
- * 正月二月三月四月五月六月七月八月九月十月冬月腊月闰
- * 初一初二初三初四初五初六初七初八初九初十
- * 十一十二十三十四十五十六十七十八十九二十
- * 廿一廿二廿三廿四廿五廿六廿七廿八廿九三十
- * 星期一二三四五六日周
- * 猴鸡狗猪鼠牛虎兔龙蛇马羊
- * 庚辛壬癸甲乙丙丁戊己
- * 申酉戌亥子丑寅卯辰巳午未
- * 小寒大寒立春雨水惊蛰春分清明谷雨立夏小满芒种夏至小暑大暑立秋处暑白露秋分寒露霜降立冬小雪大雪冬至
- * 年月日
- * 离还有天
- * ℃
- * 元旦节情人节妇女节植树节愚人节清明节劳动节青年节儿童节建党节建军节教师节国庆节
- * 母亲节父亲节万圣节感恩节平安夜圣诞节
- * 春节元宵节龙抬头端午节七夕节中元节中秋节重阳节寒衣节腊八节除夕
- * 休班
+ * Lunar months: 1st through 12th month, winter month, preserved meat month, leap month marker
+ * Lunar dates: 1st through 10th day
+ * Lunar dates: 11th through 20th day
+ * Lunar dates: 21st through 30th day
+ * Weekdays: Monday through Sunday, week
+ * Chinese zodiac: Monkey Rooster Dog Pig Rat Ox Tiger Rabbit Dragon Snake Horse Goat
+ * Heavenly stems: Geng Xin Ren Gui Jia Yi Bing Ding Wu Ji
+ * Earthly branches: Shen You Xu Hai Zi Chou Yin Mao Chen Si Wu Wei
+ * 24 solar terms: Minor Cold Major Cold Start of Spring Rain Water Awakening of Insects Spring Equinox Clear and Bright Grain Rain Start of Summer Grain Full Grain in Ear Summer Solstice Minor Heat Major Heat Start of Autumn Limit of Heat White Dew Autumn Equinox Cold Dew Frost's Descent Start of Winter Minor Snow Major Snow Winter Solstice
+ * Year month day
+ * Away remaining days
+ * °C
+ * Solar festivals: New Year Valentine Women Arbor April Fools Qingming Labor Youth Children Party Army Teachers National Day
+ * Mother Father Halloween Thanksgiving Christmas Eve Christmas
+ * Lunar festivals: Spring Lantern Dragon Head Raising Dragon Boat Qixi Ghost Mid-Autumn Double Ninth Han Clothing Laba New Year's Eve
+ * Work rest day
  */
 #define INKTAG_GUI_FONT_ASSET_MAGIC 0x44464b49u /* IKFD, fixed auxiliary resources */
 #define INKTAG_GUI_FONT_ASSET_SCHEMA 1u

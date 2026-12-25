@@ -562,7 +562,7 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
     GFX_format(voltage, sizeof(voltage), "%u.%uV", voltage_tenths / 10u,
              voltage_tenths % 10u);
     if (data->temperature != GUI_TEMPERATURE_UNAVAILABLE)
-        GFX_format(temperature, sizeof(temperature), "%d℃", data->temperature);
+        GFX_format(temperature, sizeof(temperature), "%d°C", data->temperature);
     uint16_t minimum = height < 36 ? V1_NATIVE_TEXT_SCALE
                                    : V1_MIN_META_SCALE;
     unsigned scale = 256u;
