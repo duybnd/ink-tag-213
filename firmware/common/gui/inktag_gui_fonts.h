@@ -42,15 +42,10 @@
 
 #if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
 #include "inktag_gui_assets.h"
-#define u8g2_font_wqy9_t_lunar inktag_gui_asset_font(0u)
-#define u8g2_font_wqy12_t_lunar inktag_gui_asset_font(1u)
 #define u8g2_font_helvB14_tn inktag_gui_asset_font(2u)
 #define u8g2_font_helvB18_tn inktag_gui_asset_font(3u)
 #elif defined(INKTAG_GUI_EXTERNAL_FONT_ASSETS)
 #define INKTAG_GUI_FONT_ASSET_VIRTUAL_BASE 0x60000000u
-#define INKTAG_GUI_FONT_WQY9_OFFSET INKTAG_GUI_FONT_ASSET_HEADER_SIZE
-#define INKTAG_GUI_FONT_WQY12_OFFSET \
-    (INKTAG_GUI_FONT_WQY9_OFFSET + INKTAG_GUI_FONT_WQY9_SIZE)
 #define INKTAG_GUI_FONT_HELVB14_OFFSET \
     (INKTAG_GUI_FONT_WQY12_OFFSET + INKTAG_GUI_FONT_WQY12_SIZE)
 #define INKTAG_GUI_FONT_HELVB18_OFFSET \
@@ -65,10 +60,6 @@
     (INKTAG_GUI_LUNAR_MONTH_OFFSET + INKTAG_GUI_LUNAR_MONTH_SIZE)
 #define INKTAG_GUI_EXTERNAL_FONT(offset) \
     ((const uint8_t *)(uintptr_t)(INKTAG_GUI_FONT_ASSET_VIRTUAL_BASE + (offset)))
-#define u8g2_font_wqy9_t_lunar \
-    INKTAG_GUI_EXTERNAL_FONT(INKTAG_GUI_FONT_WQY9_OFFSET)
-#define u8g2_font_wqy12_t_lunar \
-    INKTAG_GUI_EXTERNAL_FONT(INKTAG_GUI_FONT_WQY12_OFFSET)
 #define u8g2_font_helvB14_tn \
     INKTAG_GUI_EXTERNAL_FONT(INKTAG_GUI_FONT_HELVB14_OFFSET)
 #define u8g2_font_helvB18_tn \

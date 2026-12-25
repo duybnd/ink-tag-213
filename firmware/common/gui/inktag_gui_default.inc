@@ -29,8 +29,6 @@
 
 /* VN-213 UI fonts replace Chinese wqy fonts; they include Vietnamese diacritics. */
 #if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
-#undef u8g2_font_wqy9_t_lunar
-#undef u8g2_font_wqy12_t_lunar
 #undef u8g2_font_helvB14_tn
 #undef u8g2_font_helvB18_tn
 #endif
@@ -39,10 +37,8 @@
 #define u8g2_font_helvB14_tn inktag_gui_asset_font(2u)
 #define u8g2_font_helvB18_tn inktag_gui_asset_font(3u)
 #endif
-#undef u8g2_font_wqy9_t_lunar
-#undef u8g2_font_wqy12_t_lunar
-#define u8g2_font_wqy9_t_lunar  font_ui_r13
-#define u8g2_font_wqy12_t_lunar font_ui_b16
+
+
 
 
 
@@ -324,21 +320,21 @@ static void v1_text_face(Adafruit_GFX* gfx, const v1_span_t* spans, size_t count
                           int width, int height) {
         if (*font == u8g2_font_helvB14_tn || *font == u8g2_font_helvB18_tn) return;
     if (gfx->_width <= 500) {
-        v1_set_font(gfx, u8g2_font_wqy12_t_lunar, 256u);
-        bool heading = (*font == u8g2_font_wqy12_t_lunar || *scale >= 320u)
+        v1_set_font(gfx, font_ui_b16, 256u);
+        bool heading = (*font == font_ui_b16 || *scale >= 320u)
             && v1_font_supports(gfx, spans, count)
             && v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height;
-        *font = heading ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
+        *font = heading ? font_ui_b16 : font_ui_r13;
         v1_set_font(gfx, *font, 256u);
         *scale = 256u;
         if (v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height) *minimum = 256u;
         if (*minimum > 256u) *minimum = 256u;
         return;
     }
-    if (*font == u8g2_font_wqy9_t_lunar && *scale >= 320u) {
-        GFX_setFont(gfx, u8g2_font_wqy12_t_lunar);
+    if (*font == font_ui_r13 && *scale >= 320u) {
+        GFX_setFont(gfx, font_ui_b16);
         if (!v1_font_supports(gfx, spans, count)) return;
-        *font = u8g2_font_wqy12_t_lunar;
+        *font = font_ui_b16;
         *scale = (uint16_t)((*scale * 3u + 2u) / 4u);
         if (*scale >= 248u && *scale <= 264u) *scale = 256u;
         *minimum = (uint16_t)(*minimum * 3u / 4u);
@@ -364,7 +360,7 @@ static void v1_inline_text_at(Adafruit_GFX* gfx, int x, int y,
     bool page_visible = GFX_pageIntersectsLogicalY(
         gfx, y - V1_PAGE_TEXT_GUARD,
         height + V1_PAGE_TEXT_GUARD * 2);
-    if (!font) font = u8g2_font_wqy9_t_lunar;
+    if (!font) font = font_ui_r13;
     v1_text_face(gfx, spans, count, &font, &preferred_scale, &minimum_scale, width - ((int)count - 1) * gap, height);
     unsigned scale = preferred_scale < minimum_scale
         ? minimum_scale : preferred_scale;
@@ -387,7 +383,7 @@ static void v1_inline_text_at(Adafruit_GFX* gfx, int x, int y,
         GFX_getFontAscent(gfx);
     if (fixed_baseline == V1_CENTER_HANZI_BASELINE) {
         /* Native weekday ink, not the font's shorter ASCII ascent. */
-        int ascent = (font == u8g2_font_wqy12_t_lunar ? 14 : 10) * scale / 256;
+        int ascent = (font == font_ui_b16 ? 14 : 10) * scale / 256;
         int ink_height = ascent + (scale + 255) / 256;
         baseline = y + (height - ink_height) / 2 + ascent;
     }
@@ -452,9 +448,9 @@ static void v1_compact_header(Adafruit_GFX* gfx, const gui_data_t* data, const t
     spans[6] = (v1_span_t){" ", V1_BLACK};
     spans[7] = (v1_span_t){"Thứ", V1_BLACK};
     spans[8] = (v1_span_t){Lunar_DayString[time->tm_wday], accent};
-    v1_set_font(gfx,u8g2_font_wqy9_t_lunar,256u);
+    v1_set_font(gfx,font_ui_r13,256u);
     int gap = v1_inline_width(gfx,spans,9u)+8 > width ? 0:1;
-    v1_inline_text_at(gfx,2,0,width,height,spans,9u,u8g2_font_wqy9_t_lunar,
+    v1_inline_text_at(gfx,2,0,width,height,spans,9u,font_ui_r13,
                      256u,224u,V1_WHITE,V1_ALIGN_LEFT,v1_header_baseline(data),gap);
     GFX_drawFastHLine(gfx,2,height-1,data->width-4,V1_BLACK);
 }
@@ -494,7 +490,7 @@ static void v1_lunar_line(Adafruit_GFX* gfx, const gui_data_t* data,
     };
     const v1_span_t* selected = full;
     size_t count = 10u;
-    const uint8_t* font = data->width > 500u ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
+    const uint8_t* font = data->width > 500u ? font_ui_b16 : font_ui_r13;
     v1_set_font(gfx, font, preferred_scale);
     if (v1_inline_width(gfx, selected, count) > width) {
         /* Reuse the prefix buffer instead of materializing all fallback rows. */
@@ -568,7 +564,7 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
     unsigned scale = 256u;
     /* Temperature and voltage share the qualified WQY9 metrics at every
      * geometry. WQY12 is a different face, not a larger version of WQY9. */
-    const uint8_t* temperature_font=u8g2_font_wqy9_t_lunar;
+    const uint8_t* temperature_font=font_ui_r13;
     int temperature_width=0,voltage_width=0;
     bool show_voltage = v1_show_voltage(data);
     int battery_gap = 2;
@@ -579,7 +575,7 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
         label_gap = data->width <= 250u ? 2 : v1_max((scale * 4u + 128u) / 256u, 4);
         v1_set_font(gfx, temperature_font, scale);
         temperature_width=GFX_getUTF8Width(gfx, temperature);
-        v1_set_font(gfx, u8g2_font_wqy9_t_lunar, scale);
+        v1_set_font(gfx, font_ui_r13, scale);
         voltage_width=show_voltage ? GFX_getUTF8Width(gfx,voltage) : 0;
         v1_set_font(gfx,temperature_font,scale);
         int required = temperature_width +
@@ -597,7 +593,7 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
     GFX_setTextColor(gfx, V1_BLACK, V1_WHITE);
 
     if (show_voltage) {
-        v1_set_font(gfx,u8g2_font_wqy9_t_lunar,scale);
+        v1_set_font(gfx,font_ui_r13,scale);
         v1_print_at(gfx, voltage_x, baseline, voltage);
     }
     v1_set_font(gfx,temperature_font,scale);
@@ -829,7 +825,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
             /* WQY9 counters close under 1px overprint; bold only the promoted face. */
             bool bold = weekday_scale >= 320u;
             v1_inline_text_at(gfx, cell_x, y, cell_w - bold, header_height - bold,
-                    &weekday_span, 1u, u8g2_font_wqy9_t_lunar,
+                    &weekday_span, 1u, font_ui_r13,
                     weekday_scale, V1_MIN_META_SCALE, background,
                     V1_ALIGN_CENTER, V1_CENTER_HANZI_BASELINE, 1);
             /* Thicken both axes by one output pixel without another font asset. */
@@ -892,7 +888,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
         uint16_t number_scale = compact_cell
             ? v1_min((int)v1_scale_q8(data), show_lunar && content_h < 28 ? 256 : 512)
             : v1_min(v1_scale_q8(data), 384);
-        const uint8_t* number_font = compact_cell ? u8g2_font_wqy9_t_lunar : u8g2_font_helvB14_tn;
+        const uint8_t* number_font = compact_cell ? font_ui_r13 : u8g2_font_helvB14_tn;
         v1_span_t number_span = {number, foreground};
         bool work = false;
         bool holiday = v1_holiday(year, month, day, &work);
@@ -939,7 +935,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
                 }
                 v1_span_t mark = {work ? "Làm" : "Nghỉ", work ? V1_BLACK : accent};
                 v1_inline_text_at(gfx, mark_x, cell_y + inset_y + 2, 14, 15, &mark, 1u,
-                                 u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_LEFT, mark_baseline, 1);
+                                 font_ui_r13, 256u, 256u, V1_WHITE, V1_ALIGN_LEFT, mark_baseline, 1);
             }
         }
         if (show_lunar && GFX_pageIntersectsLogicalY(
@@ -971,7 +967,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
             if (compact_cell) {
                 /* Native calendar Hanzi occupy [-10, 1); shrink only with coverage. */
                 unsigned scale = 256u;
-                v1_set_font(gfx, u8g2_font_wqy9_t_lunar, scale);
+                v1_set_font(gfx, font_ui_r13, scale);
                 int ink_height = 11;
                 while (scale > 128u && (ink_height > lunar_h || GFX_getUTF8Width(gfx, lunar_text) > cell_w - lunar_inset * 2)) {
                     scale -= 16u; GFX_setFontScale(gfx, scale);
@@ -980,7 +976,7 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
                 lunar_baseline = lunar_y + (lunar_h - ink_height) / 2 + (10 * scale + 255) / 256;
                 if (scale < 256u) gfx->u8g2.draw_hv_line = tight_lunar ? v1_font_run_compact : v1_font_run_covered;
             } else {
-                v1_set_font(gfx, data->width > 500u ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar, 256u);
+                v1_set_font(gfx, data->width > 500u ? font_ui_b16 : font_ui_r13, 256u);
                 lunar_baseline = v1_min(number_baseline + (data->width > 500u ? 19 : 13), cell_y + cell_h - inset_y - 3);
             }
             GFX_setTextColor(gfx, lunar_span.color, background);
@@ -1016,7 +1012,7 @@ static const char* v1_ble_label(Adafruit_GFX* gfx, const char* name,
                                 int width, uint16_t scale,
                                 char* target, size_t target_size, bool brackets, bool compact) {
     if (!name || !name[0]) name = "InkTag";
-    v1_set_font(gfx, u8g2_font_wqy9_t_lunar, scale);
+    v1_set_font(gfx, font_ui_r13, scale);
     const char* factory = v1_factory_ble_name(name);
     /* Layout, not available width, chooses the name: compact factory labels
      * always show ID4; wide labels retain the exact advertised name. */
@@ -1061,7 +1057,7 @@ static void v1_low_battery_text(Adafruit_GFX* gfx, int x, int baseline,
                                 uint16_t scale, uint16_t color) {
     v1_span_t span = {text, color};
     v1_inline_text_at(gfx, x, baseline - height, width, height, &span, 1u,
-                      u8g2_font_wqy9_t_lunar, scale, scale, V1_WHITE,
+                      font_ui_r13, scale, scale, V1_WHITE,
                       V1_ALIGN_CENTER, baseline, 1);
 }
 
@@ -1148,7 +1144,7 @@ static void v1_low_battery(Adafruit_GFX* gfx, const gui_data_t* data) {
         int ble_width = data->width - margin * 3 - badge_width;
         int footer_baseline = footer_y + 1 +
             (footer_height - 1 - footer_ink_height) / 2 + footer_ascent;
-        v1_set_font(gfx, u8g2_font_wqy9_t_lunar, heading_scale);
+        v1_set_font(gfx, font_ui_r13, heading_scale);
         v1_ble_text(gfx, data, margin, footer_baseline, ble_width,
                     footer_scale, V1_ALIGN_LEFT);
         v1_edition_badge(gfx, data, data->width - margin - badge_width,
@@ -1215,7 +1211,7 @@ static int v1_native_runs(Adafruit_GFX* gfx, const v1_run_t* runs, size_t count,
 static void V1_TEXT_SHARED v1_wide_date(Adafruit_GFX* gfx, const gui_data_t* data, const tm_t* time, int x) {
     char number[8];
     const uint16_t values[] = {time->tm_year + YEAR0, time->tm_mon + 1u, time->tm_mday};
-    const uint8_t* unit = data->width > 500u ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
+    const uint8_t* unit = data->width > 500u ? font_ui_b16 : font_ui_r13;
     const uint8_t* digit = data->width > 500u ? u8g2_font_helvB18_tn : u8g2_font_helvB14_tn;
     uint8_t group_gap = data->width > 500u ? 4u : 3u;
     uint16_t accent = v1_accent(data);
@@ -1229,10 +1225,10 @@ static void V1_TEXT_SHARED v1_wide_date(Adafruit_GFX* gfx, const gui_data_t* dat
     }
     GFX_format(number, sizeof(number), "%u", iso_week_of_year(values[0], values[1], values[2]));
     v1_run_t week[] = {
-        {"[", u8g2_font_wqy9_t_lunar, V1_BLACK, data->width > 500u ? 384u : 256u, 10},
-        {number, data->width > 500u ? u8g2_font_helvB14_tn : u8g2_font_wqy9_t_lunar, accent, 256u, 1},
+        {"[", font_ui_r13, V1_BLACK, data->width > 500u ? 384u : 256u, 10},
+        {number, data->width > 500u ? u8g2_font_helvB14_tn : font_ui_r13, accent, 256u, 1},
         {"Tuần", unit, V1_BLACK, 256u, 1},
-        {"]", u8g2_font_wqy9_t_lunar, V1_BLACK, data->width > 500u ? 384u : 256u, data->width > 500u ? -2 : 0},
+        {"]", font_ui_r13, V1_BLACK, data->width > 500u ? 384u : 256u, data->width > 500u ? -2 : 0},
     };
     v1_native_runs(gfx, week, 4u, x, baseline);
 }
@@ -1259,9 +1255,9 @@ static int V1_TEXT_SHARED v1_countdown(Adafruit_GFX* gfx, const gui_data_t* data
         name = JieQiStr[term % 24u]; length = strlen(name); days = distance;
     }
     char label[64], number[8];
-    GFX_setFont(gfx, u8g2_font_wqy12_t_lunar);
+    GFX_setFont(gfx, font_ui_b16);
     v1_span_t span = {name, V1_BLACK};
-    const uint8_t* font = v1_font_supports(gfx, &span, 1u) ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
+    const uint8_t* font = v1_font_supports(gfx, &span, 1u) ? font_ui_b16 : font_ui_r13;
     GFX_setFont(gfx, font);
     size_t used = 0;
     const unsigned char* cursor = (const unsigned char*)name;
@@ -1275,7 +1271,7 @@ static int V1_TEXT_SHARED v1_countdown(Adafruit_GFX* gfx, const gui_data_t* data
     }
     label[used] = '\0';
     GFX_format(number, sizeof(number), "%u", days);
-    const uint8_t* body = data->width > 500u ? u8g2_font_wqy12_t_lunar : u8g2_font_wqy9_t_lunar;
+    const uint8_t* body = data->width > 500u ? font_ui_b16 : font_ui_r13;
     v1_run_t runs[] = {
         {"Còn", body, V1_BLACK, 256u, 0}, {"", font, v1_accent(data), data->width > 500u ? 320u : 256u, 2},
         {number, body, V1_BLACK, 256u, 3}, {"ngày", body, V1_BLACK, 256u, 1},
@@ -1366,11 +1362,11 @@ static void v1_calendar(Adafruit_GFX* gfx, tm_t* time,
         v1_span_t spans[4];
         v1_date_spans(time, v1_accent(data), spans, numbers, 2u);
         v1_inline_text_at(gfx, rail_x + 2, month_y + 3, rail - 4, month_height - 5, spans, 4u,
-                         u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
+                         font_ui_r13, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          month_y + (month_height - 14) / 2 + 12, 1);
         v1_span_t weekday[] = {{"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], v1_accent(data)}};
         v1_inline_text_at(gfx, rail_x + 2, bottom - bluetooth_height, rail - 4, bluetooth_height,
-                         weekday, 2u, u8g2_font_wqy9_t_lunar, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
+                         weekday, 2u, font_ui_r13, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          bottom - bluetooth_height + (bluetooth_height - 11) / 2 + 11, 1);
         v1_compact_footer(gfx, time, lunar, data);
         return;
@@ -1508,7 +1504,7 @@ static const char* v1_board_display_name(Adafruit_GFX* gfx, const gui_data_t* da
     const char* name = data->board_name && data->board_name[0]
         ? data->board_name : "BOARD";
     if (data->board_name_short && data->board_name_short[0]) {
-        const uint8_t* font = u8g2_font_wqy9_t_lunar;
+        const uint8_t* font = font_ui_r13;
         v1_span_t span = {name, V1_BLACK};
         v1_text_face(gfx, &span, 1u, &font, &scale, &minimum, width, height);
         v1_set_font(gfx, font, scale);
@@ -1537,14 +1533,14 @@ static void v1_info_rows(Adafruit_GFX* gfx, const gui_data_t* data,
                                               : V1_MIN_META_SCALE;
         if (row_visible) {
             if (keys) v1_text(gfx, x, row_y, key_width, row_height, keys[field],
-                    u8g2_font_wqy9_t_lunar, scale, minimum,
+                    font_ui_r13, scale, minimum,
                     v1_accent(data), V1_WHITE, V1_ALIGN_RIGHT);
             char fitted[96];
             GFX_format(fitted, sizeof(fitted), "%s", values[field]);
-            v1_set_font(gfx, u8g2_font_wqy9_t_lunar, scale);
+            v1_set_font(gfx, font_ui_r13, scale);
             v1_fit_text(gfx, fitted, value_width);
             v1_text(gfx, value_x, row_y, value_width, row_height,
-                    fitted, u8g2_font_wqy9_t_lunar,
+                    fitted, font_ui_r13,
                     scale, minimum, V1_BLACK, V1_WHITE,
                     keys ? V1_ALIGN_LEFT : V1_ALIGN_CENTER);
         }
@@ -1668,7 +1664,7 @@ static void v1_device_info(Adafruit_GFX* gfx, const gui_data_t* data) {
     int cap_height = data->width <= 500u ? 8 : 8 * caption_scale / 256;
     v1_inline_text_at(gfx, margin, footer_y + 1,
             data->width - badge_width - margin * 3, footer - 1,
-            title, 2u, u8g2_font_wqy9_t_lunar,
+            title, 2u, font_ui_r13,
             caption_scale,
             compact ? V1_NATIVE_TEXT_SCALE : V1_MIN_META_SCALE,
             V1_WHITE, V1_ALIGN_LEFT, footer_y + 1 + (footer - 1 - cap_height) / 2 + cap_height,

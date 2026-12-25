@@ -14,8 +14,6 @@
 #include "inktag_gui_assets.h"
 #include "inktag_gui_asset_package.h"
 #include "inktag_gui_fonts.h"
-#undef u8g2_font_wqy9_t_lunar
-#undef u8g2_font_wqy12_t_lunar
 #undef u8g2_font_helvB14_tn
 #undef u8g2_font_helvB18_tn
 #include "fonts_ui.h"
