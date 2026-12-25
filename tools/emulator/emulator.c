@@ -14,6 +14,11 @@
 #include "inktag_gui_assets.h"
 #include "inktag_gui_asset_package.h"
 #include "inktag_gui_fonts.h"
+#undef u8g2_font_wqy9_t_lunar
+#undef u8g2_font_wqy12_t_lunar
+#undef u8g2_font_helvB14_tn
+#undef u8g2_font_helvB18_tn
+#include "fonts_ui.h"
 #include "Adafruit_GFX.h"
 
 #define BITMAP_WIDTH  250
@@ -71,10 +76,10 @@ uint8_t inktag_gui_asset_read_byte(const uint8_t *address)
 const uint8_t *inktag_gui_asset_font(uint8_t id)
 {
     static const uint8_t *const defaults[] = {
-        inktag_gui_fallback_font_wqy9,
-        inktag_gui_fallback_font_wqy12,
-        inktag_gui_fallback_font_helvB14,
-        inktag_gui_fallback_font_helvB18,
+        font_ui_r13,
+        font_ui_b16,
+        font_ui_r13,
+        font_ui_b16,
     };
 
     if (id >= 4u)

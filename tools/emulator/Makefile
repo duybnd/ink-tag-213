@@ -38,6 +38,7 @@ GUI_SRCS := $(GUI_SRC)/inktag_gui.c \
             $(GUI_SRC)/Adafruit_GFX.c \
             $(GUI_SRC)/u8g2_font.c \
             $(GUI_SRC)/inktag_gui_fonts.c \
+            $(GUI_SRC)/fonts_ui.c \
             $(GUI_SRC)/inktag_calendar.c \
             $(GUI_SRC)/inktag_gui_asset_package.c
 
@@ -70,6 +71,9 @@ $(BUILD_DIR)/gui_u8g2_font.o: $(GUI_SRC)/u8g2_font.c | $(BUILD_DIR)
 $(BUILD_DIR)/gui_inktag_gui_fonts.o: $(GUI_SRC)/inktag_gui_fonts.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD_DIR)/gui_fonts_ui.o: $(GUI_SRC)/fonts_ui.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 $(BUILD_DIR)/gui_inktag_calendar.o: $(GUI_SRC)/inktag_calendar.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -88,3 +92,4 @@ run: $(EMU)
 	./$(EMU) device_info 296 152 1 1767225600 out_device_info.ppm
 	./$(EMU) low_battery 296 152 1 1767225600 out_low_battery.ppm
 	@echo "PPM frames written: out_calendar.ppm out_clock.ppm out_device_info.ppm out_low_battery.ppm"
+

@@ -27,6 +27,23 @@
 #define V1_CENTER_HANZI_BASELINE (-2)
 #define V1_PAGE_TEXT_GUARD 32
 
+/* VN-213 UI fonts replace Chinese wqy fonts; they include Vietnamese diacritics. */
+#if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
+#undef u8g2_font_wqy9_t_lunar
+#undef u8g2_font_wqy12_t_lunar
+#undef u8g2_font_helvB14_tn
+#undef u8g2_font_helvB18_tn
+#endif
+#include "fonts_ui.h"
+#if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
+#define u8g2_font_helvB14_tn inktag_gui_asset_font(2u)
+#define u8g2_font_helvB18_tn inktag_gui_asset_font(3u)
+#endif
+#undef u8g2_font_wqy9_t_lunar
+#undef u8g2_font_wqy12_t_lunar
+#define u8g2_font_wqy9_t_lunar  font_ui_r13
+#define u8g2_font_wqy12_t_lunar font_ui_b16
+
 
 
 

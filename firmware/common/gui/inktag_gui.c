@@ -40,8 +40,8 @@ bool GUI_CountdownNameSupported(const char* name, uint8_t length) {
     bounded[length] = '\0';
     cursor = (const unsigned char*)bounded;
     end = cursor + length;
-    u8g2_SetFont(&font12, u8g2_font_wqy12_t_lunar);
-    u8g2_SetFont(&font9, u8g2_font_wqy9_t_lunar);
+    u8g2_SetFont(&font12, font_ui_b16);
+    u8g2_SetFont(&font9, font_ui_r13);
     while (cursor < end) {
         uint16_t glyph = v1_next_glyph(&cursor);
         if (cursor > end || ++codepoints > 4u ||

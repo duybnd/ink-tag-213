@@ -42,12 +42,6 @@
 
 #if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
 #include "inktag_gui_assets.h"
-#if defined(INKTAG_GUI_EMBEDDED_FONT_FALLBACK)
-extern const uint8_t inktag_gui_fallback_font_wqy9[];
-extern const uint8_t inktag_gui_fallback_font_wqy12[];
-extern const uint8_t inktag_gui_fallback_font_helvB14[];
-extern const uint8_t inktag_gui_fallback_font_helvB18[];
-#endif
 #define u8g2_font_wqy9_t_lunar inktag_gui_asset_font(0u)
 #define u8g2_font_wqy12_t_lunar inktag_gui_asset_font(1u)
 #define u8g2_font_helvB14_tn inktag_gui_asset_font(2u)
@@ -80,11 +74,11 @@ extern const uint8_t inktag_gui_fallback_font_helvB18[];
 #define u8g2_font_helvB18_tn \
     INKTAG_GUI_EXTERNAL_FONT(INKTAG_GUI_FONT_HELVB18_OFFSET)
 #else
-extern const uint8_t u8g2_font_wqy9_t_lunar[] U8G2_FONT_SECTION("u8g2_font_wqy9_t_lunar");
-extern const uint8_t u8g2_font_wqy12_t_lunar[] U8G2_FONT_SECTION("u8g2_font_wqy12_t_lunar");
 
-// 以下字库来自 u8g2，用于显示数字
+// Numeric fonts from u8g2, used for displaying digits
 extern const uint8_t u8g2_font_helvB14_tn[] U8G2_FONT_SECTION("u8g2_font_helvB14_tn");
 extern const uint8_t u8g2_font_helvB18_tn[] U8G2_FONT_SECTION("u8g2_font_helvB18_tn");
+
+#include "fonts_ui.h"
 #endif
 #endif

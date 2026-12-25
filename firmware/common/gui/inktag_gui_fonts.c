@@ -1,25 +1,9 @@
 #include "inktag_gui_fonts.h"
 
-#if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS) &&  defined(INKTAG_GUI_EMBEDDED_FONT_FALLBACK)
-#undef u8g2_font_wqy9_t_lunar
-#undef u8g2_font_wqy12_t_lunar
-#undef u8g2_font_helvB14_tn
-#undef u8g2_font_helvB18_tn
-#define u8g2_font_wqy9_t_lunar inktag_gui_fallback_font_wqy9
-#define u8g2_font_wqy12_t_lunar inktag_gui_fallback_font_wqy12
-#define u8g2_font_helvB14_tn inktag_gui_fallback_font_helvB14
-#define u8g2_font_helvB18_tn inktag_gui_fallback_font_helvB18
-#endif
+#if 0
 
-#if !defined(INKTAG_GUI_EXTERNAL_FONT_ASSETS) &&  (!defined(INKTAG_GUI_ATOMIC_FONT_ASSETS) ||  defined(INKTAG_GUI_EMBEDDED_FONT_FALLBACK))
 
-/*
-  Fontname: -wenquanyi-wenquanyi bitmap song-bold-r-normal--12-120-75-75-P-119-ISO10646-1
-  Copyright: (null)
-  Glyphs: 228/29895
-  BBX Build Mode: 0
-*/
-const uint8_t u8g2_font_wqy9_t_lunar[4315] U8G2_FONT_SECTION("u8g2_font_wqy9_t_lunar") = 
+
   "\344\0\3\3\4\4\3\4\5\14\14\0\376\10\376\12\377\1h\2\332\4# \5\0\314\13!\10\222\306"
   "\213CQ\0\42\10\65\375\13\11\213\0#\22\227D\34%\211\344\242$\21I$\27%\211\4\0$\17"
   "\246\274+\31\345\60\33\316\16\23\232\10\0%\22\211D\235\211HB\222\14\313\305\211\210\42\222L\0&"
@@ -156,13 +140,8 @@ const uint8_t u8g2_font_wqy9_t_lunar[4315] U8G2_FONT_SECTION("u8g2_font_wqy9_t_l
   "\311a\16\221C&\0\237 \30\273\275\216\303D,\71L\304\222\303\34:)\35D\223\303CE\0\237"
   "\231\32\274\274N\211\34 \22\213\17E:\204\42\224P%S\221\212hD\231\24\0";
 
-/*
-  Fontname: -wenquanyi-wenquanyi bitmap song-bold-r-normal--16-160-75-75-P-80-iso10646-1
-  Copyright: (null)
-  Glyphs: 142/29889
-  BBX Build Mode: 0
-*/
-const uint8_t u8g2_font_wqy12_t_lunar[4830] U8G2_FONT_SECTION("u8g2_font_wqy12_t_lunar") = 
+
+
   "\216\0\4\3\5\5\3\4\6\20\20\0\376\13\375\14\374\0\0\0\0\0\253\60\16g\25S\231\221P\303"
   "o$\324\214\0\61\13f\25S\221\31!\322O\14\62\15g\25\323\250\220\241\221R\244W\7\63\21h"
   "\21\323(\221\221\23\223\222\241SF#R\2\64\25h\21\323\222\32\242\221\20Q!#!#q\20%"
@@ -315,12 +294,20 @@ const uint8_t u8g2_font_wqy12_t_lunar[4830] U8G2_FONT_SECTION("u8g2_font_wqy12_t
   "\214\22\12\12\21\11\212\203\30\231\203\10\22\223!\1\237\231,\20\322\342\222\221\24\22\24\22\224<\70\220"
   "\222\220\225\20\221\223\20\221\223P'B(\62(#$#\62$\42B$!\42r \16\0";
 
+#endif
+
+#if !defined(INKTAG_GUI_EXTERNAL_FONT_ASSETS)
+
+
 /*
   Fontname: -Adobe-Helvetica-Bold-R-Normal--20-140-100-100-P-105-ISO10646-1
   Copyright: Copyright (c) 1984, 1987 Adobe Systems Incorporated. All Rights Reserved. Copyright (c) 1988, 1991 Digital Equipment Corporation. All Rights Reserved.
   Glyphs: 18/756
   BBX Build Mode: 0
 */
+#if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
+#undef u8g2_font_helvB14_tn
+#endif
 const uint8_t u8g2_font_helvB14_tn[287] U8G2_FONT_SECTION("u8g2_font_helvB14_tn") = 
   "\22\0\3\3\4\4\2\5\5\11\21\0\375\16\374\16\374\0\0\0\0\1\2 \5\0\306\12*\17g\343"
   "\274\230$\42\251\315$\242X\4\0+\14\210\307=\261\332\341 \23\253\1,\11c\267\212\203\204\22\2"
@@ -338,6 +325,9 @@ const uint8_t u8g2_font_helvB14_tn[287] U8G2_FONT_SECTION("u8g2_font_helvB14_tn"
   Glyphs: 18/756
   BBX Build Mode: 0
 */
+#if defined(INKTAG_GUI_ATOMIC_FONT_ASSETS)
+#undef u8g2_font_helvB18_tn
+#endif
 const uint8_t u8g2_font_helvB18_tn[389] U8G2_FONT_SECTION("u8g2_font_helvB18_tn") = 
   "\22\0\4\3\4\5\3\5\5\15\26\0\375\23\373\23\373\0\0\0\0\1h \5\0\30-*\17x\312"
   "\365\210\311HH\34\214\320\210h\1+\16\314\32\177\211\352\352\340\301\224\250\256\0,\12c\334.\34H"
