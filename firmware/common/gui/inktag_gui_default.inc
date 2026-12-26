@@ -600,24 +600,20 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
     v1_print_at(gfx, show_voltage ? voltage_x - label_gap - temperature_width : x, baseline, temperature);
 }
 
-static const uint8_t v1_word[9][7] = {
-    {0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11}, /* A */
-    {0x0E, 0x11, 0x10, 0x17, 0x11, 0x11, 0x0E}, /* G */
-    {0x1F, 0x04, 0x04, 0x04, 0x04, 0x04, 0x1F}, /* I */
-    {0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11}, /* K */
+static const uint8_t v1_word[5][7] = {
     {0x11, 0x19, 0x19, 0x15, 0x13, 0x13, 0x11}, /* N */
-    {0x1F, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04}, /* T */
-    {0x0E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E}, /* O */
-    {0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10}, /* P */
-    {0x1E, 0x11, 0x11, 0x1E, 0x14, 0x12, 0x11}, /* R */
+    {0x1E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1E}, /* D */
+    {0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E}, /* U */
+    {0x11, 0x11, 0x0A, 0x0A, 0x04, 0x04, 0x04}, /* Y */
+    {0x1E, 0x11, 0x11, 0x1E, 0x11, 0x11, 0x1E}, /* B */
 };
 
 
 
-/* The Free badge and title share the six existing INKTAG glyphs. */
+/* The badge and title share the six existing DUYBND glyphs. */
 static void v1_block_word(Adafruit_GFX* gfx, int x, int y,
                           int scale, uint16_t color) {
-    static const uint8_t glyphs[6] = {2,4,3,5,0,1};
+    static const uint8_t glyphs[6] = {1, 2, 3, 4, 0, 1}; /* D U Y B N D */
     for (uint8_t i = 0u; i < 6u; i++) {
         uint8_t glyph = glyphs[i];
         for (int row = 0; row < 7; row++)
@@ -1158,9 +1154,12 @@ static void v1_compact_footer(Adafruit_GFX* gfx, tm_t* time,
     int margin=3,height=18,badge=66,y=data->height-height;
     if (!GFX_pageIntersectsLogicalY(gfx,y,height)) return;
     int width=data->width-margin*3-badge;
-    GFX_drawFastHLine(gfx,margin,y,data->width-margin*2,V1_BLACK);
-    v1_lunar_line(gfx,data,margin,y+6,width,10,time,lunar,true,256u,256u,V1_ALIGN_LEFT);
-    v1_edition_badge(gfx,data,data->width-margin-badge,y+3,badge,height-5,V1_ALIGN_RIGHT);
+    //Draw horizontal line
+	GFX_drawFastHLine(gfx,margin,y,data->width-margin*2,V1_BLACK);
+    //Draw lunar date & tag name
+	v1_lunar_line(gfx,data,margin,y+6,width,10,time,lunar,true,256u,256u,V1_ALIGN_LEFT);
+    //Draw badge
+	v1_edition_badge(gfx,data,data->width-margin-badge,y+3,badge,height-5,V1_ALIGN_RIGHT);
 }
 
 typedef struct { int x, y, width, height; } v1_frame_t;
@@ -1342,33 +1341,42 @@ static void v1_calendar(Adafruit_GFX* gfx, tm_t* time,
         int grid = data->width - margin * 2 - rail - gap;
         int rail_x = margin + grid + gap, bottom = data->height - footer;
         int grid_y = 2;
+		// Draw calendar in left side
         v1_month_grid(gfx, time, data, margin, grid_y, grid, bottom - grid_y, preset.calendar_lunar_cells);
-        GFX_drawFastVLine(gfx, rail_x - 2, 2, bottom - 1, V1_BLACK);
-        GFX_drawFastHLine(gfx, rail_x - 2, header - 1, data->width - margin - (rail_x - 2) + 1, V1_BLACK);
-        int month_height = preset.calendar_lunar_cells ? 24 : 20;
+        // Draw vertical line in top right
+		GFX_drawFastVLine(gfx, rail_x - 2, 2, bottom - 1, V1_BLACK);
+        // Draw horinzontal line in the right side
+		GFX_drawFastHLine(gfx, rail_x - 2, header - 1, data->width - margin - (rail_x - 2) + 1, V1_BLACK);
+		int month_height = preset.calendar_lunar_cells ? 24 : 20;
         int bluetooth_height = month_height - 2;
         int month_y = bottom - bluetooth_height - month_height;
         int day_height = month_y - header;
         int day_size = v1_max(1,v1_min(2,v1_min((day_height-4)/20,(rail-4)/20)));
         inktag_gui_fixed_field_t day;
         inktag_gui_rect_t day_area={(int16_t)rail_x,(int16_t)header,(uint16_t)rail,(uint16_t)day_height};
-        if(day_height>0 && rail_x>=0 &&
+        // Draw date of the day (right side)
+		if(day_height>0 && rail_x>=0 &&
            v1_seven_center(day_size,20*day_size+2,2u,&day_area,&day))
-            v1_seven_number(gfx,time->tm_mday,day.digit_x[0],
+           v1_seven_number(gfx,time->tm_mday,day.digit_x[0],
                                     day.rectangle.y,day_size,day_size,v1_accent(data));
-        GFX_drawDottedLine(gfx, rail_x - 2, month_y, data->width - margin, month_y, V1_BLACK, 2u, 2u);
+        // Draw dot line to separate fields in right side
+		GFX_drawDottedLine(gfx, rail_x - 2, month_y, data->width - margin, month_y, V1_BLACK, 2u, 2u);
         GFX_drawDottedLine(gfx, rail_x - 2, bottom - bluetooth_height, data->width - margin, bottom - bluetooth_height, V1_BLACK, 2u, 2u);
-        char numbers[2][8];
+        
+		char numbers[2][8];
         v1_span_t spans[4];
+		// Draw text in 3rd field in right side
         v1_date_spans(time, v1_accent(data), spans, numbers, 2u);
         v1_inline_text_at(gfx, rail_x + 2, month_y + 3, rail - 4, month_height - 5, spans, 4u,
                          font_ui_r13, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          month_y + (month_height - 14) / 2 + 12, 1);
-        v1_span_t weekday[] = {{"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], v1_accent(data)}};
+        // Draw text in 4th field in the right side
+		v1_span_t weekday[] = {{"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], v1_accent(data)}};
         v1_inline_text_at(gfx, rail_x + 2, bottom - bluetooth_height, rail - 4, bluetooth_height,
                          weekday, 2u, font_ui_r13, 256u, 256u, V1_WHITE, V1_ALIGN_CENTER,
                          bottom - bluetooth_height + (bluetooth_height - 11) / 2 + 11, 1);
-        v1_compact_footer(gfx, time, lunar, data);
+        // Draw footer
+		v1_compact_footer(gfx, time, lunar, data);
         return;
     }
     v1_frame_t body = v1_wide_chrome(gfx, time, lunar, data, false, countdown);
@@ -1455,12 +1463,15 @@ static void v1_clock(Adafruit_GFX* gfx, tm_t* time,
         ? (v1_frame_t){margin,header,data->width-margin*2,
                       data->height-header-18}
         : v1_wide_chrome(gfx,time,lunar,data,true,countdown);
-    if(compact)v1_compact_header(gfx,data,time);
-    inktag_gui_fixed_field_t field;
+    // Date on top
+	if(compact)v1_compact_header(gfx,data,time);
+    
+	inktag_gui_fixed_field_t field;
     int size=v1_clock_field_in_body(data,family,margin,body,&field);
     if(!size)return;
     int time_y=field.rectangle.y,colon_x=field.colon_x;
     int height_size=v1_clock_height_size(data,size);
+	// Draw digital clock number
     {
         /* Keep digit cells fixed: a narrow leading 1 does not move HH:MM. */
         v1_seven_number(gfx, time->tm_hour, field.digit_x[0], time_y, size, height_size, V1_BLACK);
@@ -1472,6 +1483,7 @@ static void v1_clock(Adafruit_GFX* gfx, tm_t* time,
                         time_y, size, height_size, V1_BLACK);
     }
     if (compact) {
+		// Draw footer
         v1_compact_footer(gfx, time, lunar, data);
     }
 }
@@ -1679,6 +1691,7 @@ static void DrawFreeLayoutV1Page(Adafruit_GFX* gfx, gui_data_t* data,
                                  const gui_countdown_t* countdown) {
     gfx->u8g2.draw_hv_line = v1_font_run;
     if (GFX_pageIntersectsLogicalY(gfx, 0, v1_power_height(data)))
+		// Draw battery and temperature
         v1_power_status(gfx, data);
     if (page == 0u)
         v1_calendar(gfx, time, lunar, data, countdown);
