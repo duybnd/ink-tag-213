@@ -101,7 +101,7 @@ def generate(source, target):
     # initializer by the native ABI and complete-frame regression fixtures.
     match = re.search(r'static const struct \{\s*uint16_t width, height;\s*v1_layout_preset_t layout;\s*\} screens\[\]\s*=\s*\{([\s\S]*?)\};', original)
     assert match
-    expected_families = 'V1_LAYOUT_COMPACT_RECT = 1,\n    V1_LAYOUT_NORMAL,\n    V1_LAYOUT_LARGE,'
+    expected_families = 'V1_LAYOUT_COMPACT_RECT = 1,'
     assert expected_families in original
     entries = re.findall(r'\{(\d+),\s*(\d+),\s*\{(\d+)u,\s*(V1_LAYOUT_\w+),\s*(true|false),\s*(true|false),\s*(true|false)\}\}',match[1])
     assert [(int(e[0]),int(e[1])) for e in entries]==[(212,104),(250,128),(296,152)]

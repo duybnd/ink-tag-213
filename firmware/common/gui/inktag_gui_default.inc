@@ -188,8 +188,6 @@ typedef struct {
 typedef enum {
     /* Value zero remains reserved by the installed resource-pool ABI. */
     V1_LAYOUT_COMPACT_RECT = 1,
-    V1_LAYOUT_NORMAL,
-    V1_LAYOUT_LARGE,
 } v1_layout_family_t;
 
 typedef struct {
@@ -219,18 +217,14 @@ static v1_layout_preset_t v1_layout_preset(const gui_data_t* data) {
         {250, 128, {302u, V1_LAYOUT_COMPACT_RECT, false, false, true}},
         {296, 152, {256u, V1_LAYOUT_COMPACT_RECT, true, false, true}},
     };
-    for (size_t i = 0; i < sizeof(screens) / sizeof(screens[0]); i++)
-        if (long_side == screens[i].width && short_side == screens[i].height)
-            return screens[i].layout;
-    if (small_layout(data))
-        return (v1_layout_preset_t){
-            256u,
-            V1_LAYOUT_COMPACT_RECT,
-            short_side >= 152, false, long_side >= 200,
-        };
-    if (long_side <= 500)
-        return (v1_layout_preset_t){256u, V1_LAYOUT_NORMAL, true, false, true};
-    return (v1_layout_preset_t){256u, V1_LAYOUT_LARGE, true, false, true};
+    (void)screens;
+    (void)long_side;
+    (void)short_side;
+    return (v1_layout_preset_t){
+        256u,
+        V1_LAYOUT_COMPACT_RECT,
+        short_side >= 152, false, long_side >= 200,
+    };
 }
 
 static uint16_t v1_scale_q8(const gui_data_t* data) {
@@ -263,7 +257,6 @@ static int v1_power_inset(const gui_data_t* data) {
 }
 
 static int v1_power_width(const gui_data_t* data) {
-    if (!v1_compact(data)) return v1_clamp(data->width / 4, 100, 160);
     /* gui_data_t.temperature is int8_t: count its digits without division. */
     int value = data->temperature, digits = 1;
     if (value < 0) { value = -value; digits++; }
@@ -276,8 +269,7 @@ static int v1_power_height(const gui_data_t* data) {
     if (data->mode == MODE_CALENDAR || data->mode == MODE_CLOCK) {
         if (data->width == 400u && data->height == 300u) return 23;
     }
-    return v1_compact(data) ? 18
-        : v1_clamp(data->height / 12, 25, 48);
+    return 18;
 }
 
 static int v1_power_x(const gui_data_t* data) {
@@ -319,26 +311,16 @@ static void v1_text_face(Adafruit_GFX* gfx, const v1_span_t* spans, size_t count
                           const uint8_t** font, uint16_t* scale, uint16_t* minimum,
                           int width, int height) {
         if (*font == u8g2_font_helvB14_tn || *font == u8g2_font_helvB18_tn) return;
-    if (gfx->_width <= 500) {
-        v1_set_font(gfx, font_ui_b16, 256u);
-        bool heading = (*font == font_ui_b16 || *scale >= 320u)
-            && v1_font_supports(gfx, spans, count)
-            && v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height;
-        *font = heading ? font_ui_b16 : font_ui_r13;
-        v1_set_font(gfx, *font, 256u);
-        *scale = 256u;
-        if (v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height) *minimum = 256u;
-        if (*minimum > 256u) *minimum = 256u;
-        return;
-    }
-    if (*font == font_ui_r13 && *scale >= 320u) {
-        GFX_setFont(gfx, font_ui_b16);
-        if (!v1_font_supports(gfx, spans, count)) return;
-        *font = font_ui_b16;
-        *scale = (uint16_t)((*scale * 3u + 2u) / 4u);
-        if (*scale >= 248u && *scale <= 264u) *scale = 256u;
-        *minimum = (uint16_t)(*minimum * 3u / 4u);
-    }
+    v1_set_font(gfx, font_ui_b16, 256u);
+    bool heading = (*font == font_ui_b16 || *scale >= 320u)
+        && v1_font_supports(gfx, spans, count)
+        && v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height;
+    *font = heading ? font_ui_b16 : font_ui_r13;
+    v1_set_font(gfx, *font, 256u);
+    *scale = 256u;
+    if (v1_spans_width(gfx, spans, count) <= width && GFX_getFontHeight(gfx) <= height) *minimum = 256u;
+    if (*minimum > 256u) *minimum = 256u;
+    return;
 }
 
 static int v1_inline_width(Adafruit_GFX* gfx,
@@ -482,7 +464,7 @@ static void v1_lunar_line(Adafruit_GFX* gfx, const gui_data_t* data,
     if (length >= 5u && memcmp(month + length - 5u, "tháng", 5u) == 0)
         month[length - 5u] = '\0';
     uint16_t accent = v1_accent(data);
-    const char* separation = !v1_compact(data) ? "  " : " ";
+    const char* separation = " ";
     v1_span_t full[] = {
         {"Thứ", V1_BLACK}, {Lunar_DayString[time->tm_wday], accent}, {separation, V1_BLACK}, {stem_branch, V1_BLACK},
         {Lunar_ZodiacString[branch], accent}, {"năm", V1_BLACK}, {separation, V1_BLACK},
@@ -548,9 +530,8 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
     int x = data->width - v1_power_inset(data) - width;
     int baseline = v1_header_baseline(data);
     GFX_fillRect(gfx, x, 0, width, height, V1_WHITE);
-    bool compact = height <= 20;
-    int icon_width = compact ? 12 : height >= 36 ? 32 : v1_clamp(width / 4, 16, 24);
-    int icon_height = compact ? 8 : height >= 36 ? 14 : 10;
+    int icon_width = 12;
+    int icon_height = 8;
     int icon_x = x + width - icon_width - 2;
     char voltage[12] = {0};
     char temperature[12] = {0};
@@ -559,20 +540,14 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
              voltage_tenths % 10u);
     if (data->temperature != GUI_TEMPERATURE_UNAVAILABLE)
         GFX_format(temperature, sizeof(temperature), "%d°C", data->temperature);
-    uint16_t minimum = height < 36 ? V1_NATIVE_TEXT_SCALE
-                                   : V1_MIN_META_SCALE;
     unsigned scale = 256u;
-    /* Temperature and voltage share the qualified WQY9 metrics at every
-     * geometry. WQY12 is a different face, not a larger version of WQY9. */
     const uint8_t* temperature_font=font_ui_r13;
     int temperature_width=0,voltage_width=0;
     bool show_voltage = v1_show_voltage(data);
     int battery_gap = 2;
-    int label_gap = 4;
+    int label_gap = data->width <= 250u ? 2 : 4;
     for (;;) {
-        /* scale <= 384 already bounds these gaps below their old maxima. */
         battery_gap = v1_max((scale * 2u + 128u) / 256u, 2);
-        label_gap = data->width <= 250u ? 2 : v1_max((scale * 4u + 128u) / 256u, 4);
         v1_set_font(gfx, temperature_font, scale);
         temperature_width=GFX_getUTF8Width(gfx, temperature);
         v1_set_font(gfx, font_ui_r13, scale);
@@ -581,8 +556,8 @@ static void v1_power_status(Adafruit_GFX* gfx, const gui_data_t* data) {
         int required = temperature_width +
             (show_voltage ? label_gap + voltage_width : 0) +
             battery_gap + x + width - icon_x;
-        if ((required <= width && GFX_getFontHeight(gfx) <= height) || scale <= minimum) break;
-        scale = scale > minimum + 16u ? (uint16_t)(scale - 16u) : minimum;
+        if ((required <= width && GFX_getFontHeight(gfx) <= height) || scale <= 256u) break;
+        scale = scale > 256u + 16u ? (uint16_t)(scale - 16u) : 256u;
         GFX_setFontScale(gfx, scale);
     }
     int right=x+width;
@@ -830,20 +805,6 @@ static void v1_month_grid(Adafruit_GFX* gfx, tm_t* time,
                 for (int offset = 1; offset < 4; offset++)
                     v1_print_at(gfx, left + (offset & 1), top + (offset >> 1), weekday_span.text);
             }
-        }
-    }
-
-    if (data->width >= 350u) {
-        for (uint8_t column = 1u; column < 7u; column++)
-            GFX_drawDottedLine(gfx, x + v1_calendar_column(width, column),
-                               y + header_height,
-                               x + v1_calendar_column(width, column), y + height - 1,
-                               V1_BLACK, 1u, 5u);
-        for (uint8_t row = 1u; row < rows; row++) {
-            int line_y = y + header_height + row * cell_height;
-            if (GFX_pageIntersectsLogicalY(gfx, line_y, 1))
-                GFX_drawDottedLine(gfx, x, line_y, x + width - 1,
-                                   line_y, V1_BLACK, 1u, 5u);
         }
     }
 
@@ -1189,154 +1150,12 @@ static bool v1_seven_center(int size,int height,uint8_t count,
 }
 
 
-/* Native text masters share one baseline; only the missing WQY12 brackets scale WQY9. */
-typedef struct { const char* text; const uint8_t* font; uint16_t color, scale; int8_t gap; } v1_run_t;
-static int v1_native_runs(Adafruit_GFX* gfx, const v1_run_t* runs, size_t count,
-                              int x, int baseline) {
-    int start = x;
-    for (size_t i = 0; i < count; i++) {
-        x += runs[i].gap;
-        v1_set_font(gfx, runs[i].font, runs[i].scale);
-        if (baseline >= 0) {
-            GFX_setTextColor(gfx, runs[i].color, V1_WHITE);
-            v1_print_at(gfx, x, baseline, runs[i].text);
-        }
-        x += GFX_getUTF8Width(gfx, runs[i].text);
-    }
-    return x - start;
-}
-
-
-static void V1_TEXT_SHARED v1_wide_date(Adafruit_GFX* gfx, const gui_data_t* data, const tm_t* time, int x) {
-    char number[8];
-    const uint16_t values[] = {time->tm_year + YEAR0, time->tm_mon + 1u, time->tm_mday};
-    const uint8_t* unit = data->width > 500u ? font_ui_b16 : font_ui_r13;
-    const uint8_t* digit = data->width > 500u ? u8g2_font_helvB18_tn : u8g2_font_helvB14_tn;
-    uint8_t group_gap = data->width > 500u ? 4u : 3u;
-    uint16_t accent = v1_accent(data);
-    int baseline = v1_header_baseline(data);
-    v1_run_t date[] = {{number, digit, accent, 256u, 0}, {NULL, unit, V1_BLACK, 256u, 2}};
-    for (uint8_t i = 0; i < 3u; i++) {
-        GFX_format(number, sizeof(number), "%u", values[i]);
-        date[1].text = v1_date_units[i];
-        x += v1_native_runs(gfx, date, 2u, x, baseline);
-        date[0].gap = group_gap;
-    }
-    GFX_format(number, sizeof(number), "%u", iso_week_of_year(values[0], values[1], values[2]));
-    v1_run_t week[] = {
-        {"[", font_ui_r13, V1_BLACK, data->width > 500u ? 384u : 256u, 10},
-        {number, data->width > 500u ? u8g2_font_helvB14_tn : font_ui_r13, accent, 256u, 1},
-        {"Tuần", unit, V1_BLACK, 256u, 1},
-        {"]", font_ui_r13, V1_BLACK, data->width > 500u ? 384u : 256u, data->width > 500u ? -2 : 0},
-    };
-    v1_native_runs(gfx, week, 4u, x, baseline);
-}
-
-static bool v1_space(char c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
-
-static int V1_TEXT_SHARED v1_countdown(Adafruit_GFX* gfx, const gui_data_t* data, const tm_t* time,
-                            const gui_countdown_t* target, int maximum) {
-    const char* name = target && target->name ? target->name : "";
-    while (v1_space(*name)) name++;
-    size_t length = strlen(name);
-    while (length && v1_space(name[length - 1])) length--;
-    uint32_t days = 0;
-    if (length && target->target_day && target->target_day >= data->timestamp / SEC_PER_DY)
-        days = target->target_day - data->timestamp / SEC_PER_DY;
-    else {
-        uint8_t distance = 0;
-        uint8_t term = GetJieQiStr(time->tm_year + YEAR0, time->tm_mon + 1u, time->tm_mday, &distance);
-        if (term == 0xFFu) return 0;
-        if (term == 24u) {
-            uint8_t next_day = 0;
-            if (GetJieQi(time->tm_year + YEAR0 + 1u, 1u, 1u, &next_day)) distance = 31u - time->tm_mday + next_day;
-        }
-        name = JieQiStr[term % 24u]; length = strlen(name); days = distance;
-    }
-    char label[64], number[8];
-    GFX_setFont(gfx, font_ui_b16);
-    v1_span_t span = {name, V1_BLACK};
-    const uint8_t* font = v1_font_supports(gfx, &span, 1u) ? font_ui_b16 : font_ui_r13;
-    GFX_setFont(gfx, font);
-    size_t used = 0;
-    const unsigned char* cursor = (const unsigned char*)name;
-    while ((size_t)(cursor - (const unsigned char*)name) < length) {
-        const unsigned char* start = cursor;
-        uint16_t glyph = v1_next_glyph(&cursor);
-        size_t next = (size_t)(cursor - (const unsigned char*)name);
-        if (next > 63u) break;
-        if (u8g2_GetGlyphWidth(&gfx->u8g2, glyph) <= 0) label[used++] = '?';
-        else { memcpy(label + used, start, (size_t)(cursor - start)); used += (size_t)(cursor - start); }
-    }
-    label[used] = '\0';
-    GFX_format(number, sizeof(number), "%u", days);
-    const uint8_t* body = data->width > 500u ? font_ui_b16 : font_ui_r13;
-    v1_run_t runs[] = {
-        {"Còn", body, V1_BLACK, 256u, 0}, {"", font, v1_accent(data), data->width > 500u ? 320u : 256u, 2},
-        {number, body, V1_BLACK, 256u, 3}, {"ngày", body, V1_BLACK, 256u, 1},
-    };
-    int fixed_width = v1_native_runs(gfx, runs, 4u, 0, -1);
-    v1_set_font(gfx, font, runs[1].scale);
-    v1_fit_text(gfx, label, maximum - fixed_width);
-    int width = fixed_width + GFX_getUTF8Width(gfx, label);
-    runs[1].text = label;
-    /* Countdown is used only by wide chrome, whose general row is >=25. */
-    int power_height=v1_power_height(data);
-    v1_native_runs(gfx, runs, 4u, data->width - v1_power_inset(data) - width, power_height +
-        (power_height==23 ? 16 : 19));
-    return width;
-}
-
-static v1_frame_t v1_wide_chrome(Adafruit_GFX* gfx, tm_t* time,
-                                 struct Lunar_Date* lunar, const gui_data_t* data, bool top_rule,
-                                 const gui_countdown_t* countdown) {
-    int layout = v1_clamp(v1_min((int)(data->width * 256u / 400u),
-                                    (int)(data->height * 256u / 300u)), 256, 512);
-#define V1PX(v) ((int)(((v) * layout + 128) / 256))
-    int power_height = v1_power_height(data), power_width = v1_power_width(data);
-    int power_right = data->width - v1_power_inset(data);
-    /* This predicate is scoped to wide layouts; compact paths do not use it. */
-    bool header_42 = power_height==23;
-    int margin = V1PX(10), header = power_height + (header_42 ? 22 : 26), badge = data->width > 500u ? 122 : 82;
-    int footer = data->width > 500u ? 31 : 21, badge_height = footer - 5;
-    int footer_y = data->height - footer;
-    int right = data->width - margin;
-    if (GFX_pageIntersectsLogicalY(gfx, 0, header)) {
-        v1_wide_date(gfx, data, time, margin);
-        int countdown_width = v1_countdown(
-            gfx, data, time, countdown, (data->width - margin * 2) / 2);
-        int lunar_width = v1_min(power_right - power_width - margin - V1PX(8),
-            power_right - countdown_width - margin - 8);
-        int row_y = power_height + 2;
-        int row_height = header - power_height - 4;
-        v1_lunar_line(gfx, data, margin, row_y, lunar_width, row_height,
-                      time, lunar, false, 256u, 256u, V1_ALIGN_LEFT);
-        if (top_rule)
-            GFX_drawFastHLine(gfx, margin, header - 1,
-                              data->width - margin * 2, V1_BLACK);
-    }
-    if (GFX_pageIntersectsLogicalY(gfx, footer_y, footer)) {
-        int ble_width = right - margin - badge - V1PX(8);
-        uint16_t footer_scale = data->width <= 500u ? 256u : (uint16_t)v1_min(v1_scale_q8(data), 384);
-        int footer_ascent = 10 * footer_scale / 256;
-        int footer_ink_height = footer_ascent + (footer_scale + 255u) / 256u;
-        GFX_drawFastHLine(gfx, margin, footer_y,
-                          data->width - margin * 2, V1_BLACK);
-        v1_ble_text(gfx, data, margin,
-                    footer_y + 1 + (footer - 1 - footer_ink_height) / 2 + footer_ascent,
-                    ble_width, footer_scale, V1_ALIGN_LEFT);
-        v1_edition_badge(gfx, data, right - badge, footer_y + 3,
-                         badge, badge_height, V1_ALIGN_RIGHT);
-    }
-    return (v1_frame_t){margin, header, data->width - margin * 2, footer_y - header - 2};
-#undef V1PX
-}
 
 static void v1_calendar(Adafruit_GFX* gfx, tm_t* time,
                          struct Lunar_Date* lunar, const gui_data_t* data, const gui_countdown_t* countdown) {
     v1_layout_preset_t preset = v1_layout_preset(data);
-    if (preset.family == V1_LAYOUT_COMPACT_RECT) {
-        int margin = 3, gap = 4, footer = 18, header = v1_power_height(data);
+    int margin = 3, gap = 4, footer = 18, header = v1_power_height(data);
+    (void)countdown;
         int rail = preset.calendar_lunar_cells ? 90 : v1_max(74, v1_power_width(data) + 1);
         int grid = data->width - margin * 2 - rail - gap;
         int rail_x = margin + grid + gap, bottom = data->height - footer;
@@ -1377,10 +1196,6 @@ static void v1_calendar(Adafruit_GFX* gfx, tm_t* time,
                          bottom - bluetooth_height + (bluetooth_height - 11) / 2 + 11, 1);
         // Draw footer
 		v1_compact_footer(gfx, time, lunar, data);
-        return;
-    }
-    v1_frame_t body = v1_wide_chrome(gfx, time, lunar, data, false, countdown);
-    v1_month_grid(gfx, time, data, body.x, body.y, body.width, body.height, true);
 }
 
 
@@ -1433,59 +1248,27 @@ static int v1_clock_field_in_body(const gui_data_t* data,v1_layout_family_t fami
     return v1_seven_center(size,18*v1_clock_height_size(data,size)+2*size+2,4u,&area,field) ? size:0;
 }
 
-/* Pure geometry query; drawing reuses the frame returned by its chrome. */
-static int v1_clock_field(const gui_data_t* data,inktag_gui_fixed_field_t* field) {
-    v1_layout_family_t family=v1_layout_preset(data).family;
-    bool compact=family<=V1_LAYOUT_COMPACT_RECT;
-    int margin=compact ? 2:v1_power_inset(data);
-    int layout=v1_clamp(v1_min((int)(data->width*256u/400u),
-                              (int)(data->height*256u/300u)),256,512);
-    int wide_margin=(10*layout+128)/256;
-    int power_height=v1_power_height(data);
-    /* wide_header is unused by the compact branch. */
-    int wide_header=power_height+(power_height==23 ? 22:26);
-    int wide_footer=data->width>500u ? 31:21;
-    v1_frame_t body=compact
-        ? (v1_frame_t){margin,v1_power_height(data),data->width-margin*2,
-                      data->height-v1_power_height(data)-18}
-        : (v1_frame_t){wide_margin,wide_header,data->width-wide_margin*2,
-                      data->height-wide_footer-wide_header-2};
-    return v1_clock_field_in_body(data,family,margin,body,field);
-}
-
 static void v1_clock(Adafruit_GFX* gfx, tm_t* time,
                      struct Lunar_Date* lunar, const gui_data_t* data, const gui_countdown_t* countdown) {
-    v1_layout_family_t family=v1_layout_preset(data).family;
-    bool compact=family<=V1_LAYOUT_COMPACT_RECT;
-    int margin=compact ? 2:v1_power_inset(data);
-    int header=v1_power_height(data);
-    v1_frame_t body=compact
-        ? (v1_frame_t){margin,header,data->width-margin*2,
-                      data->height-header-18}
-        : v1_wide_chrome(gfx,time,lunar,data,true,countdown);
+    int margin = 2;
+    int header = v1_power_height(data);
+    v1_frame_t body = {margin, header, data->width - margin * 2, data->height - header - 18};
+    (void)countdown;
     // Date on top
-	if(compact)v1_compact_header(gfx,data,time);
-    
-	inktag_gui_fixed_field_t field;
-    int size=v1_clock_field_in_body(data,family,margin,body,&field);
-    if(!size)return;
-    int time_y=field.rectangle.y,colon_x=field.colon_x;
-    int height_size=v1_clock_height_size(data,size);
-	// Draw digital clock number
-    {
-        /* Keep digit cells fixed: a narrow leading 1 does not move HH:MM. */
-        v1_seven_number(gfx, time->tm_hour, field.digit_x[0], time_y, size, height_size, V1_BLACK);
-        GFX_fillRect(gfx, colon_x, time_y + 9 * height_size / 2 + 1,
-                     2 * size, 2 * size, V1_BLACK);
-        GFX_fillRect(gfx, colon_x, time_y + 27 * height_size / 2 + 3,
-                     2 * size, 2 * size, V1_BLACK);
-        v1_seven_number(gfx, time->tm_min, field.digit_x[2],
-                        time_y, size, height_size, V1_BLACK);
-    }
-    if (compact) {
-		// Draw footer
-        v1_compact_footer(gfx, time, lunar, data);
-    }
+    v1_compact_header(gfx, data, time);
+
+    inktag_gui_fixed_field_t field;
+    int size = v1_clock_field_in_body(data, V1_LAYOUT_COMPACT_RECT, margin, body, &field);
+    if (!size) return;
+    int time_y = field.rectangle.y, colon_x = field.colon_x;
+    int height_size = v1_clock_height_size(data, size);
+    /* Keep digit cells fixed: a narrow leading 1 does not move HH:MM. */
+    v1_seven_number(gfx, time->tm_hour, field.digit_x[0], time_y, size, height_size, V1_BLACK);
+    GFX_fillRect(gfx, colon_x, time_y + 9 * height_size / 2 + 1, 2 * size, 2 * size, V1_BLACK);
+    GFX_fillRect(gfx, colon_x, time_y + 27 * height_size / 2 + 3, 2 * size, 2 * size, V1_BLACK);
+    v1_seven_number(gfx, time->tm_min, field.digit_x[2], time_y, size, height_size, V1_BLACK);
+    // Draw footer
+    v1_compact_footer(gfx, time, lunar, data);
 }
 
 static void v1_qr(Adafruit_GFX* gfx, int x, int y,
@@ -1591,17 +1374,13 @@ static void v1_device_display_name(char* target, size_t size,
 
 
 static void v1_device_info(Adafruit_GFX* gfx, const gui_data_t* data) {
-    v1_layout_preset_t preset = v1_layout_preset(data);
-    v1_layout_family_t family = preset.family;
-    bool compact = family == V1_LAYOUT_COMPACT_RECT;
-    int margin = compact ? 3
-        : v1_clamp(v1_min(data->width, data->height) / 24, 10, 28);
+    int margin = 3;
     int header = v1_power_height(data);
-    int footer = compact ? 18 : data->width > 500u ? 31 : 21;
-    int badge_width = compact ? 66 : family == V1_LAYOUT_LARGE ? 122 : 82;
+    int footer = 18;
+    int badge_width = 66;
     int badge_height = footer - 5;
     int status_x = v1_power_x(data);
-    int brand_height = data->width > 500u ? header - 3 : v1_min(30, header - 5);
+    int brand_height = v1_min(30, header - 5);
     int brand_y = v1_header_baseline(data) - (header>20 ? 7:5) - brand_height / 2;
     v1_brand_title(gfx, data, margin, brand_y, status_x - margin * 2, brand_height);
     GFX_drawFastHLine(gfx, margin, header - 1,
@@ -1613,15 +1392,12 @@ static void v1_device_info(Adafruit_GFX* gfx, const gui_data_t* data) {
     const uint8_t* qr = data->device_info_qr_data[0]
         ? data->device_info_qr_data[0] : inktag_default_device_qr;
     int maximum_qr_section_width = data->width / 2;
-    int qr_limit = compact
-        ? v1_min(v1_min(content_height, maximum_qr_section_width), 132)
-        : v1_min(v1_min(content_height, maximum_qr_section_width), 300);
+    int qr_limit = v1_min(v1_min(content_height, maximum_qr_section_width), 132);
     /* Freeze columns to the original default matrix, not the mutable URL or
      * credential. Preserve four quiet modules on every edge. */
     int reference_side = (INKTAG_DEFAULT_DEVICE_QR_MODULES + 8) *
         v1_max(1, qr_limit / (INKTAG_DEFAULT_DEVICE_QR_MODULES + 8));
-    int qr_section_width = compact ? v1_min(maximum_qr_section_width, reference_side * 5 / 4)
-        : v1_max(reference_side, v1_min(data->width * 47 / 100, reference_side * 6 / 5));
+    int qr_section_width = v1_min(maximum_qr_section_width, reference_side * 5 / 4);
     int qr_scale = v1_max(1, v1_min(qr_limit, qr_section_width) / (modules + 8));
     int qr_side = (modules + 8) * qr_scale;
     int qr_x = (qr_section_width - qr_side) / 2;
@@ -1641,28 +1417,24 @@ static void v1_device_info(Adafruit_GFX* gfx, const gui_data_t* data) {
     GFX_format(epd, sizeof(epd), "%s %s", screen,
                GUI_EpdColorName(data->color));
     int key_width = v1_clamp(info_width / 4, 34, 92);
-    int info_gap = compact || data->width < 350u ? 8
-        : v1_clamp(info_width / 24, 8, 16);
+    int info_gap = 8;
     int value_width = info_width - key_width - info_gap;
-    uint16_t info_scale = compact || data->width < 350u ? 256u : (uint16_t)v1_min(
-        (int)v1_scale_q8(data),
-        data->width >= 600u ? 448 : data->width < 350u ? 384 : 320);
+    uint16_t info_scale = 256u;
     static const char* const keys[] = {"NAME", "BLE", "MCU", "EPD", "FW", "TIER"};
     const char* advertised_name = v1_advertised_name(data);
-    v1_device_display_name(device_name, sizeof(device_name), advertised_name, false);
+    v1_device_display_name(device_name, sizeof(device_name), advertised_name, true);
     const char* display_name = data->device_name && data->device_name[0]
         ? data->device_name : data->bluetooth_name && data->ssid[0]
         ? data->ssid : device_name;
     const char* values[] = {
         display_name,
         v1_ble_label(gfx, advertised_name, value_width, info_scale,
-                     ble, sizeof(ble), false, false),
+                     ble, sizeof(ble), false, true),
         data->mcu_name && data->mcu_name[0] ? data->mcu_name : "--",
         epd, INKTAG_GUI_FIRMWARE_LABEL,
         "FREE",
     };
     static const uint8_t compact_order[] = {1, 2, 4, 5};
-    /* The caller has already resolved the rotated, visible canvas. */
     bool short_rows = data->height < 150u;
     v1_info_rows(gfx, data, info_x, content_y, info_width, content_height,
                  keys, values, short_rows ? 4u : 6u,
@@ -1672,15 +1444,15 @@ static void v1_device_info(Adafruit_GFX* gfx, const gui_data_t* data) {
     GFX_drawFastHLine(gfx, margin, footer_y,
                       data->width - margin * 2, V1_BLACK);
     v1_span_t title[] = {{"DEVICE", V1_BLACK}, {"INFO", V1_BLACK}};
-    uint16_t caption_scale = compact ? 256u : (uint16_t)v1_min((int)v1_scale_q8(data), 384);
-    int cap_height = data->width <= 500u ? 8 : 8 * caption_scale / 256;
+    uint16_t caption_scale = 256u;
+    int cap_height = 8;
     v1_inline_text_at(gfx, margin, footer_y + 1,
             data->width - badge_width - margin * 3, footer - 1,
             title, 2u, font_ui_r13,
             caption_scale,
-            compact ? V1_NATIVE_TEXT_SCALE : V1_MIN_META_SCALE,
+            V1_NATIVE_TEXT_SCALE,
             V1_WHITE, V1_ALIGN_LEFT, footer_y + 1 + (footer - 1 - cap_height) / 2 + cap_height,
-            data->width > 500u ? (3 * caption_scale + 128) / 256 : 2);
+            2);
     v1_edition_badge(gfx, data, data->width - margin - badge_width,
                      footer_y + 3, badge_width, badge_height, V1_ALIGN_RIGHT);
 }
