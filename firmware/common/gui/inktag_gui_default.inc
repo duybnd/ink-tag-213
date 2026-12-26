@@ -406,12 +406,14 @@ static void v1_text(Adafruit_GFX* gfx, int x, int y, int width,
                       background, align, ascii ? y + (height - 8) / 2 + 8 : -1, 1);
 }
 
-static const char* const v1_date_units[] = {"năm", "tháng", "ngày"};
+//static const char* const v1_date_units[] = {"năm", "tháng", "ngày"};
+static const char* const v1_date_units[] = {"/", "/", ""};
 
 /* Same mixed-colour date construction for the header and the calendar rail. */
 static void v1_date_spans(const tm_t* time, uint16_t accent, v1_span_t* spans,
                            char numbers[][8], unsigned count) {
-    const unsigned values[] = {time->tm_year + YEAR0, time->tm_mon + 1u, time->tm_mday};
+    //const unsigned values[] = {time->tm_year + YEAR0, time->tm_mon + 1u, time->tm_mday};
+	const unsigned values[] = {time->tm_mday, time->tm_mon + 1u, time->tm_year + YEAR0 };
     for (unsigned i = 0; i < count; i++) {
         GFX_format(numbers[i], 8u, "%u", values[i]);
         spans[i * 2] = (v1_span_t){numbers[i], accent};
@@ -428,7 +430,7 @@ static void v1_compact_header(Adafruit_GFX* gfx, const gui_data_t* data, const t
     v1_span_t spans[9];
     v1_date_spans(time, accent, spans, numbers, 3u);
     spans[6] = (v1_span_t){" ", V1_BLACK};
-    spans[7] = (v1_span_t){"Thứ", V1_BLACK};
+    spans[7] = (v1_span_t){"Ngày", V1_BLACK}; //Thứ
     spans[8] = (v1_span_t){Lunar_DayString[time->tm_wday], accent};
     v1_set_font(gfx,font_ui_r13,256u);
     int gap = v1_inline_width(gfx,spans,9u)+8 > width ? 0:1;
