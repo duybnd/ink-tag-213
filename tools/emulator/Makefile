@@ -31,7 +31,7 @@ CFLAGS  := -Wall -Wextra -O2 -std=c11 \
            -DINKTAG_GUI_RAW_VIEWPORT=1 \
            -DINKTAG_GUI_FACTORY_FONT_LAYOUT=1
 
-LDFLAGS := -lgdi32 -luser32 -lkernel32
+LDFLAGS := -lgdi32 -luser32 -lkernel32 -mwindows
 
 EMU_SRC  := emulator.c
 GUI_SRCS := $(GUI_SRC)/inktag_gui.c \
